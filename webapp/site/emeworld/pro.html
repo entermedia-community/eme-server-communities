@@ -206,39 +206,48 @@
         <li><h3>Medium business</h3><p>eME Pro, your own custom server that builds itself through AI chat and keeps expanding as you grow. $1500 to install, $150 per month hosting.</p></li>
         <li><h3>Large business</h3><p>Enterprise, distributed data centers and AI native unlimited operations.</p></li>
       </ol>
+
+      <ul class="pro-layers" aria-label="Technology layers">
+        <li><strong>Linux</strong><span>Operating system</span></li>
+        <li><strong>NGINX</strong><span>Web front door</span></li>
+        <li><strong>Docker</strong><span>Containers</span></li>
+        <li><strong>Java</strong><span>Object oriented business logic</span></li>
+        <li><strong>Python</strong><span>AI tools and scripts</span></li>
+        <li><strong>llama.cpp</strong><span>Runs open AI models</span></li>
+        <li><strong>Elasticsearch</strong><span>Search and data</span></li>
+      </ul>
+      <h3 class="pro-stack">Underneath are proven technology layers</h3>
+      <ol class="sb-steps pro-stack-steps">
+        <li><h4>Modelled for AI</h4><p>Java object orientation turns complex technology into object oriented skills and jobs that AI can work with and build upon.</p></li>
+        <li><h4>Self contained</h4><p>The whole stack is completely self contained, with every dependency kept local.</p></li>
+        <li><h4>Open to AI at every layer</h4><p>AI can inspect the code across the stack and knows how to work with it natively.</p></li>
+      </ol>
     </div>
   </section>
 
   <section class="band dark" id="gallery" aria-labelledby="pro-gallery">
     <div class="wrap">
-      <span class="eyebrow">Our work</span>
-      <h2 id="pro-gallery">Dashboards we have built for clients</h2>
+      <span class="eyebrow">Examples</span>
+      <h2 id="pro-gallery">Dashboards we can build for you</h2>
       <div class="pro-gallery">
         <figure>
-          <div class="pro-shot">Screen 1</div>
-          <figcaption>Client dashboard 1</figcaption>
+          <a class="pro-zoom" href="./overview/gallery/tickets.svg?v=4" aria-label="View larger: Example trouble tickets dashboard with sample data"><img src="./overview/gallery/tickets.svg?v=4" width="640" height="400" alt="Example trouble tickets dashboard with sample data"></a>
+          <figcaption>Trouble tickets: what is open and when it comes in</figcaption>
         </figure>
         <figure>
-          <div class="pro-shot">Screen 2</div>
-          <figcaption>Client dashboard 2</figcaption>
+          <a class="pro-zoom" href="./overview/gallery/deliveries.svg?v=3" aria-label="View larger: Example deliveries dashboard with sample data"><img src="./overview/gallery/deliveries.svg?v=3" width="640" height="400" alt="Example deliveries dashboard with sample data"></a>
+          <figcaption>Deliveries: the day's route schedule and what is running late</figcaption>
         </figure>
         <figure>
-          <div class="pro-shot">Screen 3</div>
-          <figcaption>Client dashboard 3</figcaption>
+          <a class="pro-zoom" href="./overview/gallery/rideshare.svg?v=3" aria-label="View larger: Example ride share dashboard with sample data"><img src="./overview/gallery/rideshare.svg?v=3" width="640" height="400" alt="Example ride share dashboard with sample data"></a>
+          <figcaption>Ride share: demand, drivers and pickup times</figcaption>
         </figure>
         <figure>
-          <div class="pro-shot">Screen 4</div>
-          <figcaption>Client dashboard 4</figcaption>
-        </figure>
-        <figure>
-          <div class="pro-shot">Screen 5</div>
-          <figcaption>Client dashboard 5</figcaption>
-        </figure>
-        <figure>
-          <div class="pro-shot">Screen 6</div>
-          <figcaption>Client dashboard 6</figcaption>
+          <a class="pro-zoom" href="./overview/gallery/sales.svg?v=3" aria-label="View larger: Example product sales dashboard with sample data"><img src="./overview/gallery/sales.svg?v=3" width="640" height="400" alt="Example product sales dashboard with sample data"></a>
+          <figcaption>Product sales: revenue, orders and best sellers</figcaption>
         </figure>
       </div>
+      <p class="pro-hint">Select a dashboard to view it larger.</p>
     </div>
   </section>
 
@@ -317,5 +326,27 @@
         b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(b.getAttribute('data-i')); } });
       });
     }).catch(function () {});
+  })();
+</script>
+
+<dialog class="pro-lightbox" aria-label="Larger dashboard view">
+  <button type="button" aria-label="Close">&times;</button>
+  <img src="" alt="">
+</dialog>
+<script>
+  /* Open a gallery dashboard larger; without script the link opens the image itself */
+  (function () {
+    var box = document.querySelector('dialog.pro-lightbox');
+    if (!box || !box.showModal) return;
+    var big = box.querySelector('img');
+    document.querySelectorAll('a.pro-zoom').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        big.src = a.getAttribute('href');
+        big.alt = a.querySelector('img').alt;
+        box.showModal();
+      });
+    });
+    box.addEventListener('click', function (e) { if (e.target !== big) box.close(); });
   })();
 </script>

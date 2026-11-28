@@ -231,7 +231,7 @@ svg.prod .bar-bg { fill: var(--tint); }
 @media (max-width: 700px) { .card.sb-plan { grid-template-columns: 1fr; } }
 
 /* eME Pro: client dashboard gallery */
-.pro-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; margin-top: 2.4rem; }
+.pro-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; margin-top: 2.4rem; }
 .pro-gallery figure { margin: 0; }
 .pro-shot { aspect-ratio: 16 / 10; display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.35); border-radius: var(--radius); background: rgba(255,255,255,.05); color: var(--on-dark-muted); }
 .pro-gallery img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: var(--radius); }
@@ -246,3 +246,19 @@ svg.prod .bar-bg { fill: var(--tint); }
 .flow-art { margin: 2.6rem 0 0; }
 /* the network's text gets too small on narrower screens, so show the list sooner */
 @media (max-width: 1099px) { .flow-art { display: none; } .flow-art + .wide-alt { display: grid; } }
+.pro-stack { margin: 3.6rem 0 0; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 300; color: var(--ink); }
+.pro-stack-steps { margin-top: 1.4rem; }
+.pro-stack-steps h4 { margin: 0 0 .35em; font-size: 1.2rem; font-weight: 500; color: var(--ink); }
+.pro-layers { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.pro-layers li { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink-soft); border-radius: var(--radius); }
+.pro-layers strong { display: block; font-weight: 500; color: var(--ink); }
+.pro-layers span { display: block; font-size: .85rem; line-height: 1.4; color: var(--muted); }
+.pro-layers { margin-top: 3rem; }
+.pro-gallery figcaption { text-transform: none; letter-spacing: 0; text-align: left; font-size: .95rem; }
+.pro-zoom { display: block; cursor: zoom-in; border-radius: var(--radius); transition: transform .15s; }
+.pro-zoom:hover, .pro-zoom:focus-visible { transform: translateY(-3px); outline: 2px solid #fff; outline-offset: 3px; }
+.pro-hint { margin: 1.4rem 0 0; font-size: .95rem; }
+.pro-lightbox { width: min(1200px, 94vw, 138vh); max-width: none; max-height: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.pro-lightbox::backdrop { background: rgba(10,26,51,.85); }
+.pro-lightbox img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.pro-lightbox button { position: absolute; right: 0; bottom: 100%; margin-bottom: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
