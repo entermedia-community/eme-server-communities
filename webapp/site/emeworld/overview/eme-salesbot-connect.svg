@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 620" width="1340" height="620" role="img" aria-labelledby="ct cd" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
-<title id="ct">How customers reach your team through EME.World</title>
-<desc id="cd">Customers on WhatsApp or a website chat pop up connect to EME.World. EME.World connects to the eME Small Business on a tablet, where employees and their assistants, such as eMike, are listening.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-labelledby="ct cd" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title id="ct">Visitors reach your employees through the operations dashboard</title>
+<desc id="cd">Visitors on WhatsApp or a website chat pop up flow into the operations dashboard, a live inbox showing each chat, who it went to and what eME did. Work goes to employees by role: Mike in Sales, Christopher in Support and Sara in Accounting, each with their own eME.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d5078"/></marker></defs>
-<rect x="0" y="0" width="1340" height="620" rx="20" fill="#f7f6f4" stroke="none" stroke-width="1.5"/>
-<text x="150" y="40" font-size="20" fill="#0a1a33" text-anchor="middle" font-weight="600">Customers</text>
-<text x="540" y="40" font-size="20" fill="#0a1a33" text-anchor="middle" font-weight="600">Connected through</text>
-<text x="940" y="40" font-size="20" fill="#0a1a33" text-anchor="middle" font-weight="600">Your team</text>
+<rect x="0" y="0" width="1120" height="620" rx="20" fill="#f7f6f4" stroke="none" stroke-width="1.5"/>
+<text x="150" y="40" font-size="20" fill="#0a1a33" text-anchor="middle" font-weight="600">Visitors</text>
+<text x="612" y="40" font-size="20" fill="#0a1a33" text-anchor="middle" font-weight="600">Operations Dashboard</text>
+<text x="1000" y="40" font-size="20" fill="#0a1a33" text-anchor="middle" font-weight="600">Employees</text>
 <rect x="62" y="60" width="176" height="300" rx="28" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
 <rect x="70" y="68" width="160" height="284" rx="21" fill="#efeae2" stroke="none" stroke-width="1.5"/>
 <path d="M70 118V89a21 21 0 0 1 21-21h118a21 21 0 0 1 21 21v29z" fill="#008069"/>
@@ -43,7 +43,12 @@
 <rect x="154" y="536" width="102" height="20" rx="10" fill="#fff" stroke="#d3d6dc" stroke-width="1.5"/>
 <text x="164" y="550" font-size="10" fill="#8696a0" text-anchor="start" font-weight="400">Message</text>
 <text x="150" y="598" font-size="14" fill="#5d6a82" text-anchor="middle" font-weight="400">Website chat pop up</text>
-<svg x="440" y="205" width="200" height="184" viewBox="0 0 740 680"><defs>
+<path d="M246 210C320 210 330 262 392 268" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+<path d="M282 490C350 490 340 330 392 326" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+<rect x="400" y="130" width="424" height="336" rx="28" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
+<rect x="414" y="144" width="396" height="308" rx="14" fill="#fff" stroke="none" stroke-width="1.5"/>
+<circle cx="407" cy="298" r="3" fill="#5d6a82"/>
+<svg x="428" y="156" width="28" height="26" viewBox="0 0 740 680"><defs>
   <filter id="lg-shadow" x="-25%" y="-25%" width="150%" height="160%">
     <feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="16" result="b"/>
     <feFlood flood-color="#0a1a33" flood-opacity="0.6"/><feComposite in2="b" operator="in"/>
@@ -70,61 +75,71 @@
 </g>
 <text x="370" y="462" text-anchor="middle" fill="#eeedeb" font-family="Jost, 'Avenir Next', 'Gill Sans', Arial, Helvetica, sans-serif" font-size="40" font-weight="400" letter-spacing="2">Create Business AI</text>
 </svg>
-<text x="540" y="418" font-size="26" fill="#0a1a33" text-anchor="middle" font-weight="600">EME.World</text>
-<text x="540" y="442" font-size="14" fill="#5d6a82" text-anchor="middle" font-weight="400">Answers, books and takes orders</text>
-<path d="M246 210C340 210 360 280 436 285" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
-<path d="M282 490C370 490 370 320 436 312" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
-<path d="M646 298H720" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)" marker-start="url(#ah)"/>
-<rect x="728" y="130" width="424" height="336" rx="28" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
-<rect x="742" y="144" width="396" height="308" rx="14" fill="#fff" stroke="none" stroke-width="1.5"/>
-<circle cx="735" cy="298" r="3" fill="#5d6a82"/>
-<text x="762" y="176" font-size="17" fill="#0a1a33" text-anchor="start" font-weight="600">eME Small Business</text>
-<rect x="1050" y="160" width="70" height="24" rx="12" fill="#3C5B00" stroke="none" stroke-width="1.5"/>
-<text x="1085" y="177" font-size="12" fill="#fff" text-anchor="middle" font-weight="400">Live</text>
-<path d="M742 194H1138" stroke="#d3d6dc"/>
-<rect x="758" y="208" width="230" height="52" rx="9" fill="#e1e6ef" stroke="none" stroke-width="1.5"/>
-<text x="772" y="230" font-size="13" fill="#0a1a33" text-anchor="start" font-weight="600">Large order, gift boxes</text>
-<text x="772" y="249" font-size="12" fill="#5d6a82" text-anchor="start" font-weight="400">From the website chat</text>
-<rect x="758" y="270" width="230" height="52" rx="9" fill="#e1e6ef" stroke="none" stroke-width="1.5"/>
-<text x="772" y="292" font-size="13" fill="#0a1a33" text-anchor="start" font-weight="600">Meeting, Tuesday 10:00</text>
-<text x="772" y="311" font-size="12" fill="#5d6a82" text-anchor="start" font-weight="400">Waiting for Mike to confirm</text>
-<rect x="758" y="332" width="230" height="52" rx="9" fill="#e1e6ef" stroke="none" stroke-width="1.5"/>
-<text x="772" y="354" font-size="13" fill="#0a1a33" text-anchor="start" font-weight="600">Delivery question</text>
-<text x="772" y="373" font-size="12" fill="#5d6a82" text-anchor="start" font-weight="400">From WhatsApp</text>
-<text x="1006" y="222" font-size="11" fill="#5d6a82" text-anchor="start" font-weight="400">GOALS</text>
-<rect x="1006" y="234" width="112" height="8" rx="4" fill="#e7e6e3" stroke="none" stroke-width="1.5"/>
-<rect x="1006" y="234" width="90" height="8" rx="4" fill="#3d5078" stroke="none" stroke-width="1.5"/>
-<rect x="1006" y="256" width="112" height="8" rx="4" fill="#e7e6e3" stroke="none" stroke-width="1.5"/>
-<rect x="1006" y="256" width="62" height="8" rx="4" fill="#3d5078" stroke="none" stroke-width="1.5"/>
-<rect x="1006" y="278" width="112" height="8" rx="4" fill="#e7e6e3" stroke="none" stroke-width="1.5"/>
-<rect x="1006" y="278" width="76" height="8" rx="4" fill="#3d5078" stroke="none" stroke-width="1.5"/>
-<rect x="1010" y="382" width="18" height="50" rx="3" fill="#3d5078" stroke="none" stroke-width="1.5"/>
-<rect x="1038" y="358" width="18" height="74" rx="3" fill="#3d5078" stroke="none" stroke-width="1.5"/>
-<rect x="1066" y="370" width="18" height="62" rx="3" fill="#3d5078" stroke="none" stroke-width="1.5"/>
-<rect x="1094" y="336" width="18" height="96" rx="3" fill="#3d5078" stroke="none" stroke-width="1.5"/>
-<text x="940" y="494" font-size="14" fill="#5d6a82" text-anchor="middle" font-weight="400">eME Small Business on a tablet</text>
-<path d="M1154 253L1208 170" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
-<circle cx="1250" cy="170" r="32" fill="#e1e6ef"/>
-<g fill="none" stroke="#0a1a33" stroke-width="2.5" stroke-linecap="round"><circle cx="1250" cy="165" r="10"/><path d="M1233 192a17 15 0 0 1 34 0"/><path d="M1235 167v-4a15 15 0 0 1 30 0v4"/></g>
-<rect x="1234" y="162" width="4" height="11" rx="2" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
-<rect x="1262" y="162" width="4" height="11" rx="2" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
-<g fill="none" stroke="#3C5B00" stroke-width="2.5" stroke-linecap="round"><path d="M1286 156q8 12 0 24"/><path d="M1294 150q13 18 0 36"/></g>
-<text x="1250" y="222" font-size="14" fill="#0a1a33" text-anchor="middle" font-weight="600">eMike R.</text>
-<text x="1250" y="239" font-size="11" fill="#5d6a82" text-anchor="middle" font-weight="400">with Mike R.</text>
-<path d="M1154 298L1208 298" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
-<circle cx="1250" cy="298" r="32" fill="#e1e6ef"/>
-<g fill="none" stroke="#0a1a33" stroke-width="2.5" stroke-linecap="round"><circle cx="1250" cy="293" r="10"/><path d="M1233 320a17 15 0 0 1 34 0"/><path d="M1235 295v-4a15 15 0 0 1 30 0v4"/></g>
-<rect x="1234" y="290" width="4" height="11" rx="2" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
-<rect x="1262" y="290" width="4" height="11" rx="2" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
-<g fill="none" stroke="#3C5B00" stroke-width="2.5" stroke-linecap="round"><path d="M1286 284q8 12 0 24"/><path d="M1294 278q13 18 0 36"/></g>
-<text x="1250" y="350" font-size="14" fill="#0a1a33" text-anchor="middle" font-weight="600">eChristopher B.</text>
-<text x="1250" y="367" font-size="11" fill="#5d6a82" text-anchor="middle" font-weight="400">with Christopher B.</text>
-<path d="M1154 343L1208 426" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
-<circle cx="1250" cy="426" r="32" fill="#e1e6ef"/>
-<g fill="none" stroke="#0a1a33" stroke-width="2.5" stroke-linecap="round"><circle cx="1250" cy="421" r="10"/><path d="M1233 448a17 15 0 0 1 34 0"/><path d="M1235 423v-4a15 15 0 0 1 30 0v4"/></g>
-<rect x="1234" y="418" width="4" height="11" rx="2" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
-<rect x="1262" y="418" width="4" height="11" rx="2" fill="#0a1a33" stroke="none" stroke-width="1.5"/>
-<g fill="none" stroke="#3C5B00" stroke-width="2.5" stroke-linecap="round"><path d="M1286 412q8 12 0 24"/><path d="M1294 406q13 18 0 36"/></g>
-<text x="1250" y="478" font-size="14" fill="#0a1a33" text-anchor="middle" font-weight="600">eSara L.</text>
-<text x="1250" y="495" font-size="11" fill="#5d6a82" text-anchor="middle" font-weight="400">with Sara L.</text>
+<text x="464" y="175" font-size="16" fill="#0a1a33" text-anchor="start" font-weight="600">Live chats</text>
+<rect x="730" y="160" width="62" height="22" rx="11" fill="#3C5B00" stroke="none" stroke-width="1.5"/>
+<circle cx="744" cy="171" r="4" fill="#b8e986"/>
+<text x="769" y="175" font-size="11" fill="#fff" text-anchor="middle" font-weight="600">Live</text>
+<path d="M414 192H810" stroke="#e1e6ef"/>
+<rect x="430" y="202" width="116" height="44" rx="9" fill="#f3f5f9" stroke="none" stroke-width="1.5"/>
+<text x="442" y="222" font-size="16" fill="#0a1a33" text-anchor="start" font-weight="700">12</text>
+<text x="442" y="238" font-size="10" fill="#5d6a82" text-anchor="start" font-weight="400">Open chats</text>
+<rect x="554" y="202" width="116" height="44" rx="9" fill="#f3f5f9" stroke="none" stroke-width="1.5"/>
+<text x="566" y="222" font-size="16" fill="#0a1a33" text-anchor="start" font-weight="700">1m 40s</text>
+<text x="566" y="238" font-size="10" fill="#5d6a82" text-anchor="start" font-weight="400">Avg first reply</text>
+<rect x="678" y="202" width="116" height="44" rx="9" fill="#f3f5f9" stroke="none" stroke-width="1.5"/>
+<text x="690" y="222" font-size="16" fill="#0a1a33" text-anchor="start" font-weight="700">86%</text>
+<text x="690" y="238" font-size="10" fill="#5d6a82" text-anchor="start" font-weight="400">Answered by eME</text>
+<rect x="430" y="256" width="214" height="41" rx="8" fill="#eef7f3" stroke="none" stroke-width="1.5"/>
+<circle cx="446" cy="276" r="10" fill="#008069"/><path d="M441 272h10v6h-6l-4 3z" fill="#fff"/>
+<text x="462" y="273" font-size="11" fill="#0a1a33" text-anchor="start" font-weight="600">Do you deliver on Saturdays?</text>
+<text x="462" y="289" font-size="9.5" fill="#5d6a82" text-anchor="start" font-weight="400">WhatsApp  ·  Support</text>
+<text x="636" y="289" font-size="9.5" fill="#3C5B00" text-anchor="end" font-weight="600">eME replied</text>
+<rect x="430" y="303" width="214" height="41" rx="8" fill="#f3f5f9" stroke="none" stroke-width="1.5"/>
+<circle cx="446" cy="323" r="10" fill="#008069"/><path d="M441 319h10v6h-6l-4 3z" fill="#fff"/>
+<text x="462" y="320" font-size="11" fill="#0a1a33" text-anchor="start" font-weight="600">Two gift boxes, please.</text>
+<text x="462" y="336" font-size="9.5" fill="#5d6a82" text-anchor="start" font-weight="400">WhatsApp  ·  Sales</text>
+<text x="636" y="336" font-size="9.5" fill="#3d5078" text-anchor="end" font-weight="600">Order drafted</text>
+<rect x="430" y="350" width="214" height="41" rx="8" fill="#f3f5f9" stroke="none" stroke-width="1.5"/>
+<circle cx="446" cy="370" r="10" fill="#3d5078"/><path d="M441 366h10v6h-6l-4 3z" fill="#fff"/>
+<text x="462" y="367" font-size="11" fill="#0a1a33" text-anchor="start" font-weight="600">Book a time</text>
+<text x="462" y="383" font-size="9.5" fill="#5d6a82" text-anchor="start" font-weight="400">Website  ·  Sales</text>
+<text x="636" y="383" font-size="9.5" fill="#3d5078" text-anchor="end" font-weight="600">Booked 2pm</text>
+<rect x="430" y="397" width="214" height="41" rx="8" fill="#f3f5f9" stroke="none" stroke-width="1.5"/>
+<circle cx="446" cy="417" r="10" fill="#3d5078"/><path d="M441 413h10v6h-6l-4 3z" fill="#fff"/>
+<text x="462" y="414" font-size="11" fill="#0a1a33" text-anchor="start" font-weight="600">Is invoice 1042 paid?</text>
+<text x="462" y="430" font-size="9.5" fill="#5d6a82" text-anchor="start" font-weight="400">Website  ·  Accounting</text>
+<text x="636" y="430" font-size="9.5" fill="#3C5B00" text-anchor="end" font-weight="600">Paid</text>
+<text x="662" y="268" font-size="10" fill="#5d6a82" text-anchor="start" font-weight="600">CHATS TODAY</text>
+<path d="M662.0 331.6 L678.2 323.3 L694.5 306.7 L710.8 294.3 L727.0 310.9 L743.2 302.6 L759.5 286.0 L775.8 298.4 L792.0 315.0 L792 344 L662 344Z" fill="#3d5078" fill-opacity=".14"/>
+<path d="M662.0 331.6 L678.2 323.3 L694.5 306.7 L710.8 294.3 L727.0 310.9 L743.2 302.6 L759.5 286.0 L775.8 298.4 L792.0 315.0" fill="none" stroke="#3d5078" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="759.5" cy="286.0" r="4" fill="#3d5078" stroke="#fff" stroke-width="2"/>
+<path d="M662 344H792" stroke="#d3d6dc"/>
+<text x="662" y="358" font-size="9" fill="#5d6a82" text-anchor="start" font-weight="400">8am</text>
+<text x="792" y="358" font-size="9" fill="#5d6a82" text-anchor="end" font-weight="400">6pm</text>
+<text x="662" y="382" font-size="10" fill="#5d6a82" text-anchor="start" font-weight="600">BY CHANNEL</text>
+<rect x="662" y="392" width="82" height="10" rx="4" fill="#008069" stroke="none" stroke-width="1.5"/>
+<rect x="746" y="392" width="46" height="10" rx="4" fill="#3d5078" stroke="none" stroke-width="1.5"/>
+<circle cx="666" cy="420" r="4" fill="#008069"/>
+<text x="676" y="424" font-size="10" fill="#0a1a33" text-anchor="start" font-weight="400">WhatsApp  64%</text>
+<circle cx="666" cy="438" r="4" fill="#3d5078"/>
+<text x="676" y="442" font-size="10" fill="#0a1a33" text-anchor="start" font-weight="400">Website  36%</text>
+<text x="612" y="494" font-size="14" fill="#5d6a82" text-anchor="middle" font-weight="400">In the browser and on tablets</text>
+<path d="M938 170L830 253" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+<circle cx="1000" cy="170" r="32" fill="#e1e6ef"/>
+<g fill="none" stroke="#0a1a33" stroke-width="2.5" stroke-linecap="round"><circle cx="1000" cy="165" r="10"/><path d="M983 192a17 15 0 0 1 34 0"/></g>
+<g fill="none" stroke="#3C5B00" stroke-width="2.5" stroke-linecap="round"><path d="M964 156q-8 12 0 24"/><path d="M956 150q-13 18 0 36"/></g>
+<text x="1000" y="224" font-size="15" fill="#0a1a33" text-anchor="middle" font-weight="600">Sales</text>
+<text x="1000" y="241" font-size="11" fill="#5d6a82" text-anchor="middle" font-weight="400">Mike R. with eMike</text>
+<path d="M938 298L830 298" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+<circle cx="1000" cy="298" r="32" fill="#e1e6ef"/>
+<g fill="none" stroke="#0a1a33" stroke-width="2.5" stroke-linecap="round"><circle cx="1000" cy="293" r="10"/><path d="M983 320a17 15 0 0 1 34 0"/></g>
+<g fill="none" stroke="#3C5B00" stroke-width="2.5" stroke-linecap="round"><path d="M964 284q-8 12 0 24"/><path d="M956 278q-13 18 0 36"/></g>
+<text x="1000" y="352" font-size="15" fill="#0a1a33" text-anchor="middle" font-weight="600">Support</text>
+<text x="1000" y="369" font-size="11" fill="#5d6a82" text-anchor="middle" font-weight="400">Christopher B. with eChristopher</text>
+<path d="M938 426L830 343" fill="none" stroke="#3d5078" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+<circle cx="1000" cy="426" r="32" fill="#e1e6ef"/>
+<g fill="none" stroke="#0a1a33" stroke-width="2.5" stroke-linecap="round"><circle cx="1000" cy="421" r="10"/><path d="M983 448a17 15 0 0 1 34 0"/></g>
+<g fill="none" stroke="#3C5B00" stroke-width="2.5" stroke-linecap="round"><path d="M964 412q-8 12 0 24"/><path d="M956 406q-13 18 0 36"/></g>
+<text x="1000" y="480" font-size="15" fill="#0a1a33" text-anchor="middle" font-weight="600">Accounting</text>
+<text x="1000" y="497" font-size="11" fill="#5d6a82" text-anchor="middle" font-weight="400">Sara L. with eSara</text>
 </svg>

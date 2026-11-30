@@ -3,11 +3,11 @@
 <page>
   <layout>/${applicationid}/theme/layouts/sitepage.html</layout>
   <inner-layout />
-  <property name="pagetitle">Self Hosted eME for IT Departments | Docker and Java | EME World</property>
-  <property name="metadescription">Make the ROI case for self hosting eME. An open source Java server that runs in Docker on Linux, so IT can roll out AI apps and servers across the enterprise on its own hardware, with full data privacy and no vendor lock in.</property>
-  <property name="keywords">eME self hosted, self hosted AI, Docker, Java, Linux, Git, enterprise AI rollout, AI ROI, IT department, open source AI, data privacy, no vendor lock in, Model Context Protocol</property>
-  <property name="canonical">https://eme.world/it-departments.html</property>
-  <property name="navkey">it</property>
+  <property name="pagetitle">The eME technology stack, easy to use | Java, Docker, Flutter | EME World</property>
+  <property name="metadescription">The eME technology stack, made easy to use. One self contained server on enterprise Java, Docker and Linux, Flutter apps for web, iPhone and Android, and apps you build and change by chatting. Open source under the LGPL.</property>
+  <property name="keywords">eME technology stack, easy to use AI platform, no code AI platform for consultants, self hosted AI, Java, Docker, Flutter, SSO, Model Context Protocol, LGPL open source</property>
+  <property name="canonical">https://eme.world/technology-stack.html</property>
+  <property name="navkey">stack</property>
   <property name="extracss">it.css</property>
   <property name="ogimage">/overview/eme-object-architecture.png</property>
 </page>

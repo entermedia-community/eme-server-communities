@@ -9,222 +9,298 @@
       "email": "cburkey@eme.world",
       "telephone": "+1 513 898-2063",
       "sameAs": ["https://github.com/entermedia-community/eme-server"],
-      "description": "EME World provides an open source, human guided AI harness for organizations, governments and communities."
+      "description": "EME World makes eME, the self contained, open source (LGPL) AI business platform that lets AI consultants and agencies launch custom web and mobile apps, live dashboards and Electronic Me assistants without writing code."
     },
     {
-      "@type": "Product",
-      "name": "eME Salesbot",
+      "@type": "SoftwareApplication",
+      "name": "eME",
+      "alternateName": "Electronic Me",
       "url": "https://eme.world/",
-      "category": "AI chat for business websites",
-      "description": "AI chat for your website. Customers ask sales and support questions, schedule meetings and order from your product menu. Includes eME Small Business, the app for your employees.",
-      "brand": { "@type": "Organization", "name": "EME World", "url": "https://eme.world" },
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "USD",
-        "price": "20",
-        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "20", "priceCurrency": "USD", "unitText": "MONTH", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "website" } },
-        "seller": { "@type": "Organization", "name": "EME World Inc." }
-      }
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "license": "https://www.gnu.org/licenses/lgpl-3.0.html",
+      "description": "A no code AI platform for consultants and automation agencies. Each client gets a branded Flutter app that runs in the browser and on phones, a live operations dashboard and an Electronic Me assistant for every employee, on a self contained Java server.",
+      "offers": [
+        { "@type": "Offer", "name": "Open Source Community, self hosted", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Turnkey Client Instance", "price": "149", "priceCurrency": "USD", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "149", "priceCurrency": "USD", "unitText": "MONTH" } },
+        { "@type": "Offer", "name": "Custom Solution Sprint", "price": "1500", "priceCurrency": "USD" }
+      ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "What does eME Salesbot cost?", "acceptedAnswer": { "@type": "Answer", "text": "$20 per month for each website. eME Small Business, the app your employees use for follow up, is included." } },
-        { "@type": "Question", "name": "Does eME Salesbot replace my staff?", "acceptedAnswer": { "@type": "Answer", "text": "No. eME Salesbot handles first contact and passes real work to your people in eME Small Business. The bot answers and collects, your people decide." } },
-        { "@type": "Question", "name": "Are there limits on AI usage?", "acceptedAnswer": { "@type": "Answer", "text": "No. eME runs on open models with flat pricing and no caps on tokens." } },
-        { "@type": "Question", "name": "What if my business needs something custom?", "acceptedAnswer": { "@type": "Answer", "text": "eME Pro and Consulting builds a custom AI server and employee app for your business, with one on one help, for $1500 per month." } }
+        { "@type": "Question", "name": "How do I build client apps with eME?", "acceptedAnswer": { "@type": "Answer", "text": "You set up and change client apps by chatting with eME. When a client needs something unique, our engineers build it for you in a $1,500 Custom Sprint." } },
+        { "@type": "Question", "name": "How much does a custom client app cost with eME?", "acceptedAnswer": { "@type": "Answer", "text": "A custom mobile app typically costs $30,000 or more to build. With eME, each Custom Sprint is $1,500, and hosting is $149 per month per client." } },
+        { "@type": "Question", "name": "Does eME run on phones and in the browser?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. eME apps are built with Flutter, so the same app runs in a web browser and on iPhone and Android." } },
+        { "@type": "Question", "name": "What license is eME under?", "acceptedAnswer": { "@type": "Answer", "text": "eME is open source under the LGPL. The code stays open for good, so your clients always own their system and keep the freedom to choose." } },
+        { "@type": "Question", "name": "How do agencies earn with eME?", "acceptedAnswer": { "@type": "Answer", "text": "Agencies build each $1,500 Custom Sprint into their own proposal at the price they set, and earn from the customization they do for each client by chatting. Where possible, eME bills hosting of $149 per month directly to the client." } },
+        { "@type": "Question", "name": "Which AI models can I use with eME?", "acceptedAnswer": { "@type": "Answer", "text": "You choose the model for each client: Qwen, DeepSeek, OpenAI or Claude. eME also offers a customer chat with limited permissions and scope, and MCP server and client services for outside chat systems." } },
+        { "@type": "Question", "name": "How does eME help employees?", "acceptedAnswer": { "@type": "Answer", "text": "eME pairs each person with an Electronic Me that handles routine follow ups, field reports and data entry, so people get more done." } }
       ]
     }
   ]
 }
 </script>
 
-<link rel="stylesheet" href="./theme/css/products.css?v=6">
+<link rel="stylesheet" href="./theme/css/products.css?v=20">
 
 <main>
 
-  <section class="sb-hero" aria-labelledby="sb-title">
+  <section class="sb-hero ag-hero" id="top" aria-labelledby="ag-title">
     <div class="wrap">
       <div>
-        <span class="eyebrow">eME Salesbot</span>
-        <h1 id="sb-title">AI that makes business flow effortlessly.</h1>
-        <p class="lead">Give your small business an edge and make more sales.</p>
-        <p class="sb-price"><span>$20</span>per month gets you all three</p>
-        <ul class="sb-benefits" aria-label="Included for $20 per month">
-          <li><svg width="24" height="24" class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><div><strong><a href="#eme">Your own eME</a></strong><span>A digital assistant that thinks and acts like you. One for each person on your team.</span></div></li>
-          <li><svg width="24" height="24" class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><div><strong>A sales bot for your website</strong><span>eME Salesbot gives your customers one chat where they can ask, book and order at any hour.</span></div></li>
-          <li><svg width="24" height="24" class="fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><strong><a href="#team">A back office assistant</a></strong><span>Keeps tickets, goals, bookkeeping and customers running smoothly for the whole team.</span></div></li>
-        </ul>
+        <span class="eyebrow">For AI consultants and agencies</span>
+        <h1 id="ag-title">Sell custom AI apps to your clients, built by chatting.</h1>
+        <p class="lead">eME gives every client a branded app for the web and phones, a live operations dashboard and an Electronic Me assistant for each employee. It is one self contained system built on enterprise Java, and our engineers do the heavy lifting.</p>
         <div class="sb-actions">
-          <a class="btn" href="/site/app/?message=I%20want%20eME%20Salesbot%20for%20my%20website">Get eME Salesbot</a>
-          <a class="btn ghost meeting-link" href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow">Request a meeting</a>
+          <a class="btn" href="/site/app" data-chat-open>Talk to eME</a>
+          <a class="btn ghost" href="#pricing">See agency pricing</a>
         </div>
-        <ul class="sb-chips" aria-label="Included">
-          <li>eME Small Business included</li>
-          <li>Open source</li>
-          <li>Unlimited AI use</li>
+        <ul class="sb-chips" aria-label="Highlights">
+          <li>Built by chatting</li>
+          <li>Web and mobile app</li>
+          <li>Open source, LGPL</li>
         </ul>
       </div>
 
-      <figure class="sb-chat" aria-label="Example eME Salesbot chat">
-        <div class="sb-chat-head">
-          <svg width="24" height="24" class="sb-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="sb-dot" aria-hidden="true">eME</span>
-          <div class="sb-who"><strong>Ask us anything</strong><small>online</small></div>
-          <svg width="56" height="22" class="sb-hicons" viewBox="0 0 56 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="13" height="12" rx="2"/><path d="M14 10l5-3v10l-5-3"/><circle cx="50" cy="5" r="1.2" fill="currentColor"/><circle cx="50" cy="12" r="1.2" fill="currentColor"/><circle cx="50" cy="19" r="1.2" fill="currentColor"/></g></svg>
-        </div>
-        <ul class="sb-msgs">
-          <li class="sb-day">Today</li>
-          <li class="me">Do you deliver on Saturdays?<span class="sb-meta">9:41 <svg width="16" height="11" class="sb-tick" viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M6 9l1 1 6-8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-          <li class="bot">Yes, from 9 to 1. Here is our menu.
-            <div class="sb-menu"><span>House blend $14</span><span>Gift box $32</span><span>Monthly bag $25</span></div>
-            <span class="sb-meta">9:41</span>
-          </li>
-          <li class="me">Two gift boxes, please. Can I talk to someone about a large order too?<span class="sb-meta">9:42 <svg width="16" height="11" class="sb-tick" viewBox="0 0 16 11" aria-hidden="true"><path d="M1 6l3 3 6-7M6 9l1 1 6-8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
-          <li class="bot">Done, your order is placed. Mike is free Tuesday at 10. Shall I send him a meeting request?<span class="sb-meta">9:42</span></li>
-          <li class="team">Order and meeting request sent to Mike in eME Small Business</li>
-        </ul>
-        <div class="sb-input" aria-hidden="true">
-          <div class="sb-field">
-            <svg width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></g></svg>
-            <span>Message</span>
-            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M16.5 6.5l-7.8 7.8a2 2 0 0 0 2.8 2.8l8-8a3.8 3.8 0 0 0-5.4-5.4l-8 8a5.6 5.6 0 0 0 7.9 7.9l6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <span class="sb-mic"><svg width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></g></svg></span>
-        </div>
-        <figcaption class="visually-hidden">An example chat. A customer asks about delivery, orders from the product menu, and asks for a meeting, which goes to an employee in eME Small Business.</figcaption>
-      </figure>
+      <div class="ag-art">
+        <p class="ag-prompt"><small>You ask eME</small>“Build my client a field service app. Jobs for each technician, photo check in, a dashboard for the office, and a WhatsApp chat for customers.”</p>
+        <figure class="dev-pair">
+          <div class="dev-browser"><img src="./overview/solutions/field-service-dash.svg?v=2" width="640" height="400" alt="Field Operations Dashboard in a web browser, with jobs today, crews on site and a crew schedule. Sample data."></div>
+          <div class="dev-phone"><img src="./overview/solutions/field-service-whatsapp.svg?v=1" width="360" height="720" alt="A customer books a technician visit in a WhatsApp chat on a phone. Sample conversation."></div>
+        </figure>
+        <p class="dev-cap">A dashboard for the office and a WhatsApp chat for customers. Sample data.</p>
+      </div>
     </div>
   </section>
 
-  <section class="trust" aria-label="Who we work with">
+  <section class="trust" aria-label="Institutions that trust our foundation">
     <div class="wrap">
-      <p>From the team that builds eME Servers for</p>
+      <p>Built on the same enterprise foundation trusted by</p>
       <ul>
         <li>United Nations</li>
-        <li>Yale</li>
         <li>CBC</li>
+        <li>Yale University</li>
       </ul>
     </div>
   </section>
 
-  <section class="band tint" id="eme" aria-labelledby="sb-eme">
+  <section class="band" id="apps" aria-labelledby="ag-flutter">
     <div class="wrap">
-      <span class="eyebrow">Your own eME</span>
-      <h2 id="sb-eme">Your digital assistant and digital twin</h2>
-      <p class="lead narrow">eME is short for electronic me. Like email, but for you. It is a digital assistant that thinks and acts like you.</p>
-      <figure class="sb-connect">
-        <img src="./overview/eme-salesbot-connect.svg" width="1340" height="620" alt="Customers on WhatsApp or a website chat pop up connect to EME.World, which connects to the eME Small Business app on a tablet, where eMike and other employee assistants are listening.">
+      <span class="eyebrow">Autonomous custom AI</span>
+      <h2 id="ag-flutter">Beautiful AI apps your clients own</h2>
+      <p class="lead narrow">Each app is shaped around how your client works, with its own AI that runs on its own private server and handles the routine work by itself: follow ups, reports and record keeping. The people who use it own the app, the AI and the data. eME apps are built with Flutter, Google's toolkit for apps, so the same app runs in a web browser and on phones, and your client gets both for the price of one.</p>
+      <figure class="dev-pair sol-shot">
+        <div class="dev-browser"><img src="./overview/solutions/clinic-front-desk-dash.svg?v=1" width="640" height="400" loading="lazy" alt="Clinic Front Desk dashboard in a browser, with visits today, check ins by hour and reasons for visit. Sample data."></div>
+        <div class="dev-phone"><img src="./overview/solutions/clinic-front-desk-phone.svg?v=1" width="360" height="720" loading="lazy" alt="The same clinic app on a phone, showing who is arriving next and notes from e-Sara. Sample data."></div>
       </figure>
-      <p class="sb-principle">Your staff, with less on their minds. Not replaced.</p>
+      <p class="dev-cap">The office sees the dashboard. Staff use the same app on their phones. Sample data.</p>
     </div>
   </section>
 
-  <section class="band dark" id="team" aria-labelledby="sb-team">
+  <section class="band tint" id="eme" aria-labelledby="ag-eme">
     <div class="wrap">
-      <span class="eyebrow">Your back office assistant</span>
-      <h2 id="sb-team">eME Small Business makes it easy to answer your customers</h2>
-      <p class="lead narrow">It comes with your Salesbot. Questions, orders and meeting requests land in one app, where your employees can reply right away.</p>
+      <span class="eyebrow">Electronic Me</span>
+      <h2 id="ag-eme">Every employee gets an Electronic Me</h2>
+      <p class="lead narrow">Teams embrace AI when it is on their side. With eME you sell collective intelligence: each person works with their own AI counterpart. Christopher gets e-Christopher.</p>
+      <ul class="ag-pairs">
+        <li><div class="ag-who"><span>CB</span><i>with</i><span>e-Christopher</span></div><p>Christopher fixes equipment in the field. e-Christopher writes up each visit from his photos and voice notes, and reminds customers about their next service.</p></li>
+        <li><div class="ag-who"><span>SL</span><i>with</i><span>e-Sara</span></div><p>Sara runs the front desk. e-Sara sends reminders, answers common questions and moves appointments, so Sara can focus on the people in front of her.</p></li>
+        <li><div class="ag-who"><span>MR</span><i>with</i><span>e-Mike</span></div><p>Mike drives a delivery route. e-Mike keeps his stops in order, records proof of delivery and passes customer requests to the office.</p></li>
+      </ul>
+      <figure class="sb-connect">
+        <img src="./overview/eme-salesbot-connect.svg?v=4" width="1120" height="620" alt="Visitors on WhatsApp or a website chat pop up connect to the operations dashboard on a tablet, which passes work to employees by role: Mike in Sales, Christopher in Support and Sara in Accounting, each with their own eME listening.">
+      </figure>
+      <p class="ag-pitch">The pitch to your client: your employees train their own eME, get more done and breeze through the chores.</p>
+    </div>
+  </section>
 
-      <div class="team-hub">
-        <ul class="features hub-left">
-          <li class="has-art"><svg width="100" height="50" viewBox="0 0 240 120" role="img" aria-label="Business dashboard with figures and charts" class="sb-art"><g fill="rgba(255,255,255,.12)"><rect x="16" y="14" width="66" height="28" rx="6"/><rect x="87" y="14" width="66" height="28" rx="6"/><rect x="158" y="14" width="66" height="28" rx="6"/><rect x="16" y="50" width="137" height="56" rx="6"/><rect x="158" y="50" width="66" height="56" rx="6"/></g><g fill="#b4bfd3"><rect x="26" y="25" width="34" height="6" rx="3"/><rect x="97" y="25" width="44" height="6" rx="3"/><rect x="168" y="25" width="28" height="6" rx="3"/></g><path d="M28 94l26-14 24 6 28-22 34-6" fill="none" stroke="#8fb8ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="191" cy="78" r="18" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/><path d="M191 60a18 18 0 1 1-17 24" fill="none" stroke="#8fb8ff" stroke-width="9"/></svg><div><h3>Business Dashboard</h3><small class="hub-by">Used by Sara L.</small><p>Open items, goals and profit and loss at a glance.</p></div></li>
-          <li class="has-art"><svg width="100" height="50" viewBox="0 0 240 120" role="img" aria-label="Chat with a question and an answer" class="sb-art"><rect x="20" y="16" width="120" height="26" rx="13" fill="rgba(255,255,255,.14)"/><rect x="34" y="26" width="72" height="6" rx="3" fill="#b4bfd3"/><rect x="100" y="52" width="120" height="26" rx="13" fill="#8fb8ff"/><rect x="114" y="62" width="82" height="6" rx="3" fill="#0a1a33"/><rect x="20" y="88" width="76" height="18" rx="9" fill="rgba(255,255,255,.14)"/><circle cx="40" cy="97" r="2.5" fill="#b4bfd3"/><circle cx="52" cy="97" r="2.5" fill="#b4bfd3"/><circle cx="64" cy="97" r="2.5" fill="#b4bfd3"/></svg><div><h3>Help desk and self service</h3><small class="hub-by">Used by Mike R.</small><p>The chat answers questions, qualifies visitors and captures leads around the clock. Harder questions become tickets, answered fast with suggested replies.</p></div></li>
-          <li class="has-art"><svg width="100" height="50" viewBox="0 0 240 120" role="img" aria-label="Lead pipeline with three stages" class="sb-art"><g fill="rgba(255,255,255,.1)"><rect x="14" y="14" width="66" height="92" rx="8"/><rect x="87" y="14" width="66" height="92" rx="8"/><rect x="160" y="14" width="66" height="92" rx="8"/></g><g fill="#b4bfd3"><rect x="22" y="24" width="30" height="5" rx="2.5"/><rect x="95" y="24" width="30" height="5" rx="2.5"/><rect x="168" y="24" width="30" height="5" rx="2.5"/></g><g fill="rgba(255,255,255,.2)"><rect x="22" y="38" width="50" height="16" rx="5"/><rect x="22" y="60" width="50" height="16" rx="5"/><rect x="95" y="38" width="50" height="16" rx="5"/></g><rect x="168" y="38" width="50" height="16" rx="5" fill="#8fb8ff"/><path d="M186 46l4 4 8-8" stroke="#0a1a33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Lead tracker and CRM</h3><small class="hub-by">Used by Christopher B.</small><p>Every lead and customer, who owns it, what stage it is in and their orders. Follow up reminders and meeting booking keep leads moving.</p></div></li>
-        </ul>
-        <div class="hub-center">
-          <p class="hub-title">eME Small Business</p>
-          <ul class="hub-users">
-            <li><span class="hub-user"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><strong>Sara L.</strong><small>eSara L.</small></span><span class="visually-hidden">Sara L. uses Business Dashboard and Tasks and goals.</span></li>
-            <li><span class="hub-user"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><strong>Mike R.</strong><small>eMike R.</small></span><span class="visually-hidden">Mike R. uses Help desk and self service and Support documents.</span></li>
-            <li><span class="hub-user"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><strong>Christopher B.</strong><small>eChristopher B.</small></span><span class="visually-hidden">Christopher B. uses Lead tracker and CRM and Finance and invoicing.</span></li>
+  <section class="band" id="try" aria-labelledby="ag-try-h">
+    <div class="wrap">
+      <div class="ag-try" data-chat-prompts='["What can eME build for my clients?","How is hosting billed?","Do I need to know how to code?","Show me a field service example"]'>
+        <div>
+          <span class="eyebrow">Try it now</span>
+          <h2 id="ag-try-h">Talk to eME</h2>
+          <p class="lead">eME is chat based from end to end, and our sales bot runs on eME itself. Ask it anything you would ask before selling eME to a client.</p>
+          <ul class="ag-prompts" aria-label="Starter questions">
+            <li><button type="button" data-chat-open data-prompt="What can eME build for my clients?">What can eME build for my clients?</button></li>
+            <li><button type="button" data-chat-open data-prompt="How is hosting billed?">How is hosting billed?</button></li>
+            <li><button type="button" data-chat-open data-prompt="Do I need to know how to code?">Do I need to know how to code?</button></li>
+            <li><button type="button" data-chat-open data-prompt="Show me a field service example">Show me a field service example</button></li>
           </ul>
         </div>
-        <ul class="features hub-right">
-          <li class="has-art"><svg width="100" height="50" viewBox="0 0 240 120" role="img" aria-label="Checklist with completed and open tasks" class="sb-art"><rect x="24" y="18" width="16" height="16" rx="4" fill="#8fb8ff"/><path d="M28 26l3 3 5-6" stroke="#0a1a33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="23" width="110" height="6" rx="3" fill="#b4bfd3" opacity=".6"/><rect x="24" y="52" width="16" height="16" rx="4" fill="#8fb8ff"/><path d="M28 60l3 3 5-6" stroke="#0a1a33" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="57" width="86" height="6" rx="3" fill="#b4bfd3" opacity=".6"/><rect x="24" y="86" width="16" height="16" rx="4" fill="none" stroke="#b4bfd3" stroke-width="2"/><rect x="50" y="91" width="96" height="6" rx="3" fill="#b4bfd3"/><rect x="176" y="86" width="44" height="16" rx="8" fill="rgba(255,255,255,.14)"/><rect x="186" y="92" width="24" height="4" rx="2" fill="#b4bfd3"/></svg><div><h3>Tasks and goals</h3><small class="hub-by">Used by Sara L.</small><p>Assign tasks, set due dates and team goals, and see what is done, due soon or overdue.</p></div></li>
-          <li class="has-art"><svg width="100" height="50" viewBox="0 0 240 120" role="img" aria-label="Support documents" class="sb-art"><rect x="62" y="22" width="72" height="88" rx="8" fill="rgba(255,255,255,.1)"/><rect x="96" y="10" width="80" height="96" rx="8" fill="rgba(255,255,255,.2)"/><g fill="#b4bfd3"><rect x="108" y="26" width="40" height="6" rx="3"/><rect x="108" y="44" width="56" height="4" rx="2"/><rect x="108" y="56" width="48" height="4" rx="2"/><rect x="108" y="68" width="54" height="4" rx="2"/></g><rect x="108" y="82" width="36" height="12" rx="6" fill="#8fb8ff"/></svg><div><h3>Support documents</h3><small class="hub-by">Used by Mike R.</small><p>Technical answers your team and your Salesbot both use.</p></div></li>
-          <li class="has-art"><svg width="100" height="50" viewBox="0 0 240 120" role="img" aria-label="Invoice and income chart" class="sb-art"><rect x="16" y="14" width="88" height="92" rx="8" fill="rgba(255,255,255,.1)"/><rect x="26" y="24" width="40" height="6" rx="3" fill="#b4bfd3"/><rect x="26" y="40" width="68" height="4" rx="2" fill="#b4bfd3" opacity=".5"/><rect x="26" y="50" width="56" height="4" rx="2" fill="#b4bfd3" opacity=".5"/><rect x="26" y="60" width="62" height="4" rx="2" fill="#b4bfd3" opacity=".5"/><rect x="26" y="80" width="44" height="14" rx="7" fill="#8fb8ff"/><rect x="34" y="85" width="28" height="4" rx="2" fill="#0a1a33"/><g fill="#8fb8ff"><rect x="124" y="64" width="16" height="42" rx="3" opacity=".5"/><rect x="148" y="48" width="16" height="58" rx="3" opacity=".7"/><rect x="172" y="30" width="16" height="76" rx="3"/><rect x="196" y="18" width="16" height="88" rx="3"/></g></svg><div><h3>Finance and invoicing</h3><small class="hub-by">Used by Christopher B.</small><p>Send invoices, record income and expenses, and see profit, cash flow and what is still unpaid.</p></div></li>
-        </ul>
+        <div class="ag-bot-slot" id="eme-chatbot" data-bot-slot>
+          <div class="ag-bot-head"><b aria-hidden="true">eCB<img src="./theme/images/echristopher.jpg" alt="" onerror="this.remove()"></b><div><strong>eChristopher B.</strong></div></div>
+          <div class="ag-bot-body">
+            <p>Hi, I'm eChristopher, Christopher B.'s Electronic Me. I can show you how agencies build client apps, dashboards and assistants just by chatting.</p>
+            <p>Pick a question on the left, or ask your own.</p>
+          </div>
+          <a class="btn ag-bot-open" href="/site/app" data-chat-open>Start a chat</a>
+        </div>
       </div>
+
+      <div class="ag-modes-intro">
+        <h3 class="pro-stack" id="chat-based">Chat Based</h3>
+        <p>Everything in eME happens through chat. You build and change client apps in plain English, your client's customers get a helpful chat of their own, and other AI assistants can connect to the same system.</p>
+      </div>
+      <ul class="ag-modes">
+        <li>
+          <span class="tag">For you and your team</span>
+          <strong>Create with Vibe Coding</strong>
+          <p>Customize the app by describing what you want: screens, fields, workflows and dashboards. Choose the AI model that suits each client: Qwen, DeepSeek, OpenAI or Claude.</p>
+          <div class="ag-convo" aria-label="Example builder chat">
+            <p class="me">Add a photo step to the job check in.</p>
+            <p class="bot">Done. Technicians now see a Photo step after Arrived.</p>
+          </div>
+          <button type="button" class="ag-mode-ask" data-chat-open data-prompt="How does vibe coding work in eME?">Ask about vibe coding</button>
+        </li>
+        <li>
+          <span class="tag">For your client's customers</span>
+          <strong>Client Chat Portal</strong>
+          <p>Visitors and customers get answers, bookings and order updates on the website or WhatsApp. Permissions and scope are set to exactly what each customer needs, so the chat stays focused and safe.</p>
+          <div class="ag-convo" aria-label="Example customer chat">
+            <p class="me">Where is my order?</p>
+            <p class="bot">It is out for delivery and arrives by 2pm.</p>
+          </div>
+          <button type="button" class="ag-mode-ask" data-chat-open data-prompt="How does the client chat portal work?">Ask about the client chat portal</button>
+        </li>
+        <li>
+          <span class="tag">For other AI assistants</span>
+          <strong>3rd Party Chat Integration</strong>
+          <p>eME speaks MCP, the open standard AI assistants use to connect to business systems. Outside chat tools can work with your client's eME data, and eME can use tools from other systems.</p>
+          <div class="ag-convo" aria-label="Example connected assistant">
+            <p class="me">List today's open jobs from eME.</p>
+            <p class="bot">14 open jobs, 3 running late. Want the details?</p>
+          </div>
+          <button type="button" class="ag-mode-ask" data-chat-open data-prompt="How does eME integrate with 3rd party chat systems?">Ask about chat integrations</button>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section class="band tint" id="different" aria-labelledby="values-h">
-    <div class="wrap center">
-      <span class="eyebrow">Collective intelligence technologies</span>
-      <div class="center sb-values-top">
-      <h2 id="values-h">Build value that lasts</h2>
-      <p class="lead narrow center-block">Automate daily operations, save your team time and raise the value of your company.</p>
-      <ul class="features values-cards values-three" style="margin-top:28px;">
-        <li><h3>Respect for Time</h3><p>High-performance, smart technology handles logistics so people focus on setting their direction.</p></li>
-        <li><h3>Stronger Together</h3><p>Communities solve problems best when people and AI work side by side.</p></li>
-        <li><h3>Light on the Earth</h3><p>We honor nature. Open-source tools on idle hardware and solar nodes keep technology sustainable.</p></li>
-      </ul>
-      </div>
-      <h3 id="sb-open" class="sb-values-h">Own your intelligence</h3>
-      <p class="lead narrow center-block">eME is the open source, open model, self hosted AI platform that does not depend on big tech providers. What your business builds stays yours.</p>
-      <ul class="features values-cards sb-open-cards">
-        <li><h3>Open source</h3><p>A 100% open source stack. No vendor lock in.</p></li>
-        <li><h3>Open models</h3><p>Open AI models on dedicated hardware.</p></li>
-        <li><h3>Self hosted</h3><p>Your knowledge stays on an eME Server, not in a big tech store.</p></li>
-        <li><h3>Private</h3><p>No data harvesting and no corporate connections.</p></li>
-      </ul>
-      <p class="api-line"><strong>A full AI API. Flat pricing. No caps on tokens.</strong><span>OpenAI syntax compatible, with no usage charges.</span></p>
-    </div>
-  </section>
-
-  <section class="band" id="pricing" aria-labelledby="sb-price">
+  <section class="band" id="sell" aria-labelledby="ag-sell">
     <div class="wrap">
-      <span class="eyebrow">Pricing</span>
-      <h2 id="sb-price">What eME Salesbot does for you</h2>
-      <article class="card tier pick sb-plan">
-        <div>
-          <h3>eME Salesbot</h3>
-          <p class="amt">$20 <small>per month</small></p>
-          <p class="by">For each website</p>
-          <a class="btn" href="/site/app/?message=I%20want%20eME%20Salesbot%20for%20my%20website">Get eME Salesbot</a>
-        </div>
-        <ul>
-          <li>Make more sales: customers can ask, book and order at any hour</li>
-          <li>Quick answers about prices, products and availability, from your own information</li>
-          <li>Meeting requests go to the right person to confirm</li>
-          <li>Harder questions become tickets, so your team can follow up</li>
-          <li>eME Small Business is included for your employees</li>
-          <li>Unlimited AI use at a flat price, with no caps on tokens</li>
-        </ul>
-      </article>
-      <div class="sb-custom">
-        <p><strong>Want it fully customized?</strong> Hire the eME Pro team to shape your Salesbot around the way your business works.</p>
-        <div class="sb-actions">
-          <a class="btn ghost meeting-link" href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow">Request a meeting</a>
-          <a class="btn ghost" href="./pro.html">See eME Pro</a>
-        </div>
+      <span class="eyebrow">Solutions</span>
+      <h2 id="ag-sell">Solutions you can sell</h2>
+      <p class="lead narrow">A solution is a recipe: a specific set of integrations, skills and plugins configured to work together. Vibe code any of them in eME from a single prompt, then tailor it to each client by chatting.</p>
+      <ul class="ag-apps sol-list ag-sell-list">
+        <li><a href="./vibe-coded/salesbot.html"><span class="sol-head"><strong>SalesBot</strong><span class="sol-cats"><em>Small business</em><em>Sales</em></span></span><img class="sol-thumb" src="./overview/solutions/salesbot-whatsapp.svg?v=1" width="640" height="400" loading="lazy" alt="SalesBot answering a customer in a WhatsApp chat, sample conversation"><span>A website and WhatsApp chat that answers customer questions, books meetings and takes orders around the clock.</span></a></li>
+        <li><a href="./vibe-coded/knowledge-media-database.html"><span class="sol-head"><strong>Knowledge and Media Database</strong><span class="sol-cats"><em>Knowledge</em></span></span><img class="sol-thumb" src="./overview/solutions/knowledge-media-database-thumb.svg?v=1" width="640" height="400" loading="lazy" alt="Media library search with tagged photos, videos and documents, sample data"><span>Documents, photos and video in one searchable library, with automatic tagging, transcripts and answers drawn from your own files.</span></a></li>
+        <li><a href="./vibe-coded/finance-manager.html"><span class="sol-head"><strong>Finance Manager</strong><span class="sol-cats"><em>Small business</em><em>Nonprofits</em></span></span><img class="sol-thumb" src="./overview/solutions/finance-manager-thumb.svg?v=1" width="640" height="400" loading="lazy" alt="Invoice with payment reminders from e-Sara, sample data"><span>Send invoices, record income and expenses, and see profit, cash flow and what is still unpaid.</span></a></li>
+      </ul>
+      <p class="more-link"><a href="./ai-solutions-for-agencies.html">See all solutions and the problems eME solves</a></p>
+    </div>
+  </section>
+
+  <section class="band soft" id="compare" aria-labelledby="ag-compare">
+    <div class="wrap">
+      <span class="eyebrow">Everything in one place</span>
+      <h2 id="ag-compare">One system that lasts for years</h2>
+      <p class="lead narrow">eME brings the chat, the apps, the dashboards and the AI together in one system. Your client setups run smoothly, and you spend your time growing your agency.</p>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Separate tools</th><th scope="col" class="hl">eME</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">How you build it</th><td>Connect several tools yourself</td><td class="hl yes">Chat with eME, or our engineers build it for you</td></tr>
+            <tr><th scope="row">Reliability</th><td>Depends on every tool in the chain</td><td class="hl yes">One self contained system on enterprise Java</td></tr>
+            <tr><th scope="row">Web and mobile app</th><td>A separate project, often $30,000 or more</td><td class="hl yes">Included. One Flutter app for browser, iPhone and Android</td></tr>
+            <tr><th scope="row">AI costs</th><td>Pay per use</td><td class="hl yes">Our own AI models at a flat price</td></tr>
+            <tr><th scope="row">Client IT review</th><td>One review for each vendor</td><td class="hl yes">One isolated system the client owns, on a trusted Java foundation</td></tr>
+            <tr><th scope="row">Ownership</th><td>Licensed from each vendor</td><td class="hl yes">Open source under the LGPL, yours for good</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section class="band soft" id="faq" aria-labelledby="sb-faq">
+  <section class="band dark" id="agencies" aria-labelledby="ag-feat">
+    <div class="wrap">
+      <span class="eyebrow">Featured AI Consultants</span>
+      <h2 id="ag-feat">AI consultants delivering with eME</h2>
+      <ul class="ag-agencies ag-featured">
+        <li><a href="https://genailabs.tech/" rel="noopener"><span class="ag-logo"><img src="./overview/agencies/genailabs.png?v=1" alt="" width="48" height="48" loading="lazy"><b class="ag-logo-text">GenAI Labs</b></span><strong>GenAI Labs</strong><span>Helps mid size organizations go AI native.</span></a></li>
+        <li><a href="https://levelup.gt/" rel="noopener"><span class="ag-logo"><img src="./overview/agencies/levelup.png?v=1" alt="" width="199" height="48" loading="lazy"></span><strong>Level Up</strong><span>Tech talent, training and custom projects in Guatemala.</span></a></li>
+        <li><a href="https://www.trazeredge.com/" rel="noopener"><span class="ag-logo"><img src="./overview/agencies/trazeredge.png?v=1" alt="" width="264" height="48" loading="lazy"></span><strong>TrazerEdge</strong><span>Digital experiences on EnterMedia, Drupal and OpenKM.</span></a></li>
+      </ul>
+      <p class="more-link"><a href="/site/app" data-chat-open data-prompt="My agency builds on eME and I would like to be featured">Get your agency featured</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="pricing" aria-labelledby="ag-price">
+    <div class="wrap">
+      <span class="eyebrow">Agency pricing</span>
+      <h2 id="ag-price">Custom apps at a fraction of the usual price</h2>
+      <div class="ag-anchor">
+        <div class="was"><b>$30,000+</b><span>A typical custom mobile app, built from scratch</span></div>
+        <div class="now"><b>$1,500</b><span>An eME Custom Sprint, web and mobile included</span></div>
+      </div>
+      <p class="ag-anchor-note">The typical cost is a broad industry estimate for building a custom mobile app. Your clients' quotes will vary.</p>
+
+      <div class="tiers three">
+        <article class="card tier">
+          <h3>Open Source Community</h3>
+          <p class="amt">$0</p>
+          <p class="by">Self hosted, with the full code under the LGPL</p>
+          <ul>
+            <li>Self hosted on your own server</li>
+            <li>See exactly how it works</li>
+            <li>Stays open for good</li>
+            <li>Your clients own their system</li>
+          </ul>
+          <a class="btn ghost" href="https://github.com/entermedia-community/eme-server" rel="noopener">Get started on GitHub</a>
+        </article>
+        <article class="card tier pick">
+          <h3>Turnkey Client Instance</h3>
+          <p class="amt">$149 <small>per month</small></p>
+          <p class="by">For each client. You customize it for your client by chatting, and we bill hosting directly to your client where possible.</p>
+          <ul>
+            <li>You tailor the app to each client by chatting</li>
+            <li>An Autonomous Private Server, dedicated and self contained</li>
+            <li>The client's web and mobile app</li>
+            <li>eME solution recipes and Electronic Me assistants</li>
+            <li>Maintenance done for you</li>
+          </ul>
+          <a class="btn" href="/site/app" data-chat-open data-prompt="I want to set up my first client on eME">Start a client</a>
+        </article>
+        <article class="card tier">
+          <h3>Custom Solution Sprint</h3>
+          <p class="amt">$1,500 <small>one time</small></p>
+          <p class="was-line">About 5% of a typical $30,000 custom app</p>
+          <ul>
+            <li>Our engineers do all of the heavy lifting</li>
+            <li>A made to measure app or dashboard for one client</li>
+            <li>Looked after for the long term</li>
+            <li>Add your own markup in a custom proposal for your client</li>
+          </ul>
+          <a class="btn ghost meeting-link" href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow">Plan a sprint</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="faq" aria-labelledby="ag-faq">
     <div class="wrap">
       <span class="eyebrow">Questions</span>
-      <h2 id="sb-faq">Common questions</h2>
+      <h2 id="ag-faq">Common questions</h2>
       <div class="faq">
-        <details><summary>What does eME Salesbot cost?</summary><p>$20 per month for each website. eME Small Business, the app your employees use for follow up, is included.</p></details>
-        <details><summary>What can my customers do in the chat?</summary><p>Ask sales questions, get support, schedule a meeting and place orders from your product menu.</p></details>
-        <details><summary>Does eME Salesbot replace my staff?</summary><p>No. It handles first contact and passes real work to your people in eME Small Business. The bot answers and collects, your people decide.</p></details>
-        <details><summary>What is an eME?</summary><p>eME is short for electronic me. Like email, but for you. Each employee trains their own eME, like eMike for Mike, to carry routine work with them in control.</p></details>
-        <details><summary>Are there limits on AI usage?</summary><p>No. eME runs on open models with flat pricing and no caps on tokens.</p></details>
-        <details><summary>What happens to my business information?</summary><p>It stays yours. eME is open source and self hosted, with no data harvesting and no vendor lock in.</p></details>
-        <details><summary>What if I need something custom?</summary><p>eME Pro and Consulting builds a custom AI server and employee app around your business, with one on one help, for $1500 per month. <a href="./pro.html">See eME Pro</a>.</p></details>
+        <details><summary>How do I build client apps?</summary><p>You set up and change client apps by chatting with eME. When a client needs something unique, our engineers build it in a $1,500 Custom Sprint.</p></details>
+        <details><summary>What is an Electronic Me?</summary><p>eME is short for Electronic Me. Each employee gets an AI counterpart, like e-Christopher for Christopher, that handles routine follow ups, field reports and data entry while the person stays in charge.</p></details>
+        <details><summary>Does it work on phones and in the browser?</summary><p>Yes. eME apps are built with Flutter, so one app runs in a web browser and on iPhone and Android.</p></details>
+        <details><summary>Why does it matter that eME runs on Java?</summary><p>Java is the same proven foundation that banks, universities and large institutions rely on. It keeps client systems stable for years and makes conversations with a client's IT department much easier.</p></details>
+        <details><summary>What does LGPL open source mean for my clients?</summary><p>The code is open and stays open for good. Your clients own their system and always keep the freedom to choose.</p></details>
+        <details><summary>Which AI models can I use?</summary><p>You choose the model for each client: Qwen, DeepSeek, OpenAI or Claude. eME also connects to other AI assistants through MCP, as a server or a client.</p></details>
+        <details><summary>How do I earn with eME?</summary><p>Build each Custom Sprint into your own proposal: our engineers deliver the work for $1,500, and you set the price your client sees. You also earn from the customization you do for each client by chatting.</p></details>
+        <details><summary>How is hosting billed?</summary><p>Hosting is $149 per month per client. Where possible, we bill it directly to your client, so you can focus on building and customizing their app.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="band dark sb-cta" aria-labelledby="sb-go">
+  <section class="band dark sb-cta" aria-labelledby="ag-go">
     <div class="wrap">
-      <h2 id="sb-go">Put eME Salesbot on your website</h2>
-      <p class="lead">$20 per month. Your team stays in charge.</p>
+      <h2 id="ag-go">Launch your first client app this week</h2>
+      <p class="lead">Built by chatting. Web and mobile. Our engineers have your back.</p>
       <div class="sb-actions">
-        <a class="btn" href="/site/app/?message=I%20want%20eME%20Salesbot%20for%20my%20website">Get eME Salesbot</a>
+        <a class="btn" href="/site/app" data-chat-open>Talk to eME</a>
         <a class="btn ghost meeting-link" href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow">Request a meeting</a>
       </div>
     </div>
@@ -233,8 +309,8 @@
   <section class="band dark" id="contact" aria-labelledby="next-h">
     <div class="wrap center">
       <span class="eyebrow">Contact</span>
-      <h2 id="next-h">What is keeping you from automating your business?</h2>
-      <p class="lead">Tell us what is in the way and we will help you build the app that fixes it.</p>
+      <h2 id="next-h">What would your clients build first?</h2>
+      <p class="lead">Tell us about your clients and we will help you plan the first app.</p>
       <div class="grid g3" style="margin:2rem 0;text-align:left;">
         <div class="card">
           <h3>United States</h3>
@@ -250,10 +326,6 @@
         </div>
       </div>
       <p class="lead">Email <a href="mailto:cburkey@eme.world">cburkey@eme.world</a> or call <a href="tel:+15138982063">+1 513 898-2063</a>. Open source code: <a href="https://github.com/entermedia-community/eme-server">github.com/entermedia-community/eme-server</a></p>
-      <div class="actions" style="justify-content:center;">
-        <a class="btn" href="/site/app">Chat with eME</a>
-        <a class="btn ghost meeting-link" href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow">Meeting Request</a>
-      </div>
     </div>
   </section>
 
