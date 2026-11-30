@@ -11,8 +11,7 @@
 		"local-llama": {
 			"package": "aisdk:@ai-sdk/openai-compatible",
 			"settings": {
-				"baseURL": "https://llamat.emediaworkspace.com/v1",
-				"apiKey": "{env:LLAMA_API_KEY}"
+				"baseURL": "https://llamat.emediaworkspace.com/v1" //Auth running /connect in the browser
 			},
 			"models": {
 				"Qwen3.8-27B-GGUF": {
