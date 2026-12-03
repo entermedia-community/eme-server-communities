@@ -36,7 +36,7 @@
   font-weight: 500; font-size: 15px; letter-spacing: -.02em;
 }
 .eme-chat-title { flex: 1; min-width: 0; }
-.eme-chat-title strong { display: block; font-weight: 500; font-size: 16px; }
+.eme-chat-title strong { display: block; font-weight: 500; font-size: 16px; color: #fff; }
 .eme-chat-title span { display: block; font-size: 12.5px; color: #b4bfd3; }
 .eme-chat-close {
   width: 34px; height: 34px; border: 0; border-radius: 8px; flex: none;

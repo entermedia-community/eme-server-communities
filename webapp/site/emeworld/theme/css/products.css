@@ -294,6 +294,9 @@ section[id] { scroll-margin-top: 80px; }
 .ag-who i { font-style: normal; color: var(--muted); }
 .ag-pairs p { margin: 0; color: var(--muted); }
 .ag-pitch { margin-top: 2rem; padding: 22px 26px; border-left: 3px solid var(--ink); background: var(--surface); color: var(--ink); font-size: 1.15rem; }
+.ag-points { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 10px; }
+.ag-points li { padding-left: 16px; border-left: 3px solid var(--ink); color: var(--muted); line-height: 1.5; }
+.ag-points strong { color: var(--ink); }
 
 /* Agencies building on eME */
 .ag-agencies { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
@@ -454,3 +457,34 @@ section[id] { scroll-margin-top: 80px; }
 
 /* Home: "Solutions you can sell" gallery, three screenshots in a row */
 .sol-list.ag-sell-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: 2.4rem; }
+.ag-hub { margin: 0; }
+.ag-hub img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 18px 40px rgba(10,26,51,.12); }
+.ag-eme-points { max-width: 760px; margin-top: 3rem; }
+.ag-eme-points h3 { margin: 0 0 .2em; }
+
+/* Build section: copy on the left, OpenCode chat mock up on the right */
+.ag-build { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.ag-build .ag-modes-intro { margin-top: 0; max-width: none; }
+.oc-mock { margin: 0; }
+.oc-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #131a26; border: 1px solid #263044; border-bottom: 0; border-radius: 14px 14px 0 0; color: #c8d0de; font-size: .82rem; }
+.oc-dots { display: flex; gap: 6px; }
+.oc-dots i { width: 9px; height: 9px; border-radius: 50%; background: #3a4458; }
+.oc-title { flex: 1; font-weight: 600; letter-spacing: .02em; color: #fff; }
+.oc-model { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border: 1px solid #3a4458; border-radius: 999px; }
+.oc-body { display: flex; flex-direction: column; gap: 12px; padding: 18px 16px; background: #0d131d; border: 1px solid #263044; border-top: 0; border-bottom: 0; color: #e6ebf3; font-size: .92rem; line-height: 1.45; }
+.oc-body p { margin: 0; }
+.oc-body small { display: block; margin-bottom: 3px; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: #8d99ad; }
+.oc-me { align-self: flex-end; max-width: 88%; padding: 10px 13px; border-radius: 14px 14px 4px 14px; background: #24324b; }
+.oc-ai { align-self: flex-start; max-width: 92%; padding: 2px 4px; }
+.oc-tool { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 8px 12px; border-radius: 8px; background: #131a26; border: 1px solid #263044; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; color: #c8d0de; }
+.oc-tool b { color: #AEDE4A; font-weight: 600; }
+.oc-tool span { font-family: system-ui, sans-serif; color: #8d99ad; }
+.oc-tool.ok { border-color: #2f4a2b; }
+.oc-input { padding: 12px 14px; background: #0d131d; border: 1px solid #263044; border-top: 1px solid #263044; border-radius: 0 0 14px 14px; color: #6f7b90; font-size: .88rem; box-shadow: 0 18px 40px rgba(10,26,51,.14); }
+.oc-mock .dev-cap { margin-top: 12px; }
+@media (max-width: 900px) { .ag-build { grid-template-columns: 1fr; } }
+.ag-build-art { display: grid; gap: 28px; }
+.oc-report { margin: 0; }
+.oc-report .dev-cap { margin-top: 12px; }
+.ag-price-fig { margin: 2rem 0 0; max-width: 880px; }
+.ag-price-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 20px; }
