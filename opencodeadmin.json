@@ -11,7 +11,7 @@
 		"local-llama": {
 			"package": "aisdk:@ai-sdk/openai-compatible",
 			"settings": {
-				"baseURL": "https://llamat.emediaworkspace.com/v1" //Auth running /connect in the browser
+				"baseURL": "https://llamat.emediaworkspace.com/v1" 
 			},
 			"models": {
 				"Qwen3.8-27B-GGUF": {
@@ -31,8 +31,7 @@
 		"qwen-cloud": {
 			"package": "aisdk:@ai-sdk/openai-compatible",
 			"settings": {
-				"baseURL": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
-				"apiKey": "{env:QWEN_API_KEY}"
+				"baseURL": "https://ws-9dq0peuj9t94rjv6.us-east-1.maas.aliyuncs.com/compatible-mode/v1"
 			},
 			"models": {
 				"qwen4-max": {
