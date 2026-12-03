@@ -1,0 +1,28 @@
+/* House rule: no cards. Content sits open on the page; graphics are SVG.
+   Selectors start with "main" so they win over page stylesheets loaded later. */
+main .card,
+main .ag-pairs li,
+main .ag-apps a,
+main .ag-agencies li,
+main .sol-recipe > div,
+main .glance div,
+main .tech-layer,
+main .benefit,
+main .tools li,
+main .features li,
+main .pro-layers li,
+main .steps li,
+main .values-cards li {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  padding-left: 0; padding-right: 0; min-height: 0;
+}
+main .ag-pairs li, main .glance div, main .sol-recipe > div, main .tech-layer, main .pro-layers li, main .benefit {
+  border-top: 1px solid var(--line);
+}
+main .dark .ag-agencies li, main .dark .features li, main .dark .card { border-top: 1px solid rgba(255,255,255,.16); }
+main .ag-apps a:hover strong, main .ag-apps a:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
+/* the owner asked for a line around the first pricing column */
+main .tier.pick { padding-left: 16px; padding-right: 16px; border-radius: var(--radius); }
+main .tier-art { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
+/* dark sections have their own, more specific card rules */
+main .dark .card, main .dark .features li, main .dark .ag-agencies li { background: transparent; border: 0; border-radius: 0; border-top: 1px solid rgba(255,255,255,.16); }
