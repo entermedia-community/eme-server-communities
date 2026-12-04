@@ -130,7 +130,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="./theme/css/products.css?v=34">
+<link rel="stylesheet" href="./theme/css/products.css?v=43">
 
 <main>
 
@@ -255,11 +255,14 @@
       <span class="eyebrow">Solutions</span>
       <h2 id="ag-sell">Featured eME apps</h2>
       <p class="lead narrow">Real solutions built with eME.</p>
-      <ul class="ag-apps sol-list ag-sell-list ag-shots">
-        <li><img src="./overview/gallery/01_training.png?v=2" width="1069" height="968" loading="lazy" alt="Training screen in Spanish with a multiple choice question on human rights, a confidence rating and feedback from the AI tutor IRIS"><strong>Training coach</strong><span>Staff practice course questions with an AI tutor that brings topics back until they stick.</span></li>
-        <li><img src="./overview/gallery/02_jobmonitor.png?v=2" width="1517" height="864" loading="lazy" alt="Agent Job Monitor showing 1039 complete and 2 queued jobs, with the steps and log of an automated classification job"><strong>Agent job monitor</strong><span>Follow automated jobs as they run, with the status, steps and logs of each one in one view.</span></li>
-        <li><img src="./overview/gallery/03_googlemap.png?v=2" width="578" height="480" loading="lazy" alt="Mission profile with charts of height and speed by flight phase, a table of detected phases and the flight track on a map. Simulated data."><strong>Flight mission profile</strong><span>Review height and speed for each phase of a flight against set ranges, with the route on a map.</span></li>
-      </ul>
+      <div class="ag-carousel" data-carousel>
+        <ul class="ag-slides">
+          <li><strong>Media library</strong><a href="./overview/gallery/04_emedia.png?v=1" aria-label="View Media library larger"><img src="./overview/gallery/web/04_emedia.webp?v=1" data-thumb="./overview/gallery/thumbs/04_emedia.webp?v=1" width="1517" height="864" style="--r:1.7558" loading="lazy" alt="File library showing product photos in a list with folders, AI tags and filters"></a><span>Browse files by folder, search them and filter by tag, with tags suggested by AI.</span></li>
+          <li><strong>Agent job monitor</strong><a href="./overview/gallery/02_jobmonitor.png?v=2" aria-label="View Agent job monitor larger"><img src="./overview/gallery/web/02_jobmonitor.webp?v=1" data-thumb="./overview/gallery/thumbs/02_jobmonitor.webp?v=1" width="1517" height="864" style="--r:1.7558" loading="lazy" alt="Agent Job Monitor showing 1039 complete and 2 queued jobs, with the steps and log of an automated classification job"></a><span>Follow automated jobs as they run, with the status, steps and logs of each one in one view.</span></li>
+          <li><strong>Training coach</strong><a href="./overview/gallery/01_training.png?v=2" aria-label="View Training coach larger"><img src="./overview/gallery/web/01_training.webp?v=1" data-thumb="./overview/gallery/thumbs/01_training.webp?v=1" width="1069" height="968" style="--r:1.1043" loading="lazy" alt="Training screen in Spanish with a multiple choice question on human rights, a confidence rating and feedback from the AI tutor IRIS"></a><span>Staff practice course questions with an AI tutor that brings topics back until they stick.</span></li>
+          <li><strong>Flight mission profile</strong><a href="./overview/gallery/03_googlemap.png?v=3" aria-label="View Flight mission profile larger"><img src="./overview/gallery/web/03_googlemap.webp?v=1" data-thumb="./overview/gallery/thumbs/03_googlemap.webp?v=1" width="3054" height="2538" style="--r:1.2033" loading="lazy" alt="Mission profile with charts of height and speed by flight phase, a table of detected phases and the flight track on a map. Simulated data."></a><span>Review height and speed for each phase of a flight against set ranges, with the route on a map.</span></li>
+        </ul>
+      </div>
       <p class="more-link"><a class="btn ghost" href="./ai-solutions-for-agencies.html">View more solutions</a></p>
     </div>
   </section>
@@ -368,3 +371,5 @@
   </section>
 
 </main>
+
+<script src="./theme/javascript/featured.js?v=3" defer></script>
