@@ -3,6 +3,7 @@ URLs name the specialty, not the company. Facts come from each company's own web
 sales = the sales person's eName; leave None until the owner gives it (never invent one)."""
 import html
 import json
+from urllib.parse import quote
 
 CONSULTANTS = [
     dict(slug='ai-native-operations', company='GenAI Labs', sales='eDiego', person='Diego',
@@ -62,13 +63,13 @@ for c in CONSULTANTS:
 
   <section class="sb-hero cl-hero" aria-labelledby="cl-title">
     <div class="wrap">
-      <p class="cl-logo"><img src="./overview/agencies/{c['logo']}?v=1" alt="{'' if c['wordmark'] else E(c['company'])}" width="{c['logow']}" height="48">{mark}</p>
+      <p class="cl-logo"><img src="./overview/agencies/{c['logo']}?v=1" alt="{'' if c['wordmark'] else E(c['company'])}" width="{c['logow']}" height="48">{mark}<a class="cl-site" href="{c['site']}" rel="noopener">{c['site'].split('//')[1].strip('/').replace('www.', '')}</a></p>
       <span class="eyebrow">{E(c['eyebrow'])}</span>
       <h1 id="cl-title">{E(c['h1'])}</h1>
       <p class="lead">{E(c['lead'])}</p>
       <div class="sb-actions">
         <a class="btn" href="#chat" data-chat-open>{E(ask)}</a>
-        <a class="btn ghost" href="{c['site']}" rel="noopener">Visit {E(c['company'])}</a>
+        <a class="btn ghost" href="./costs.html?agency={quote(c['company'])}&amp;logo={quote(c['logo'])}" rel="nofollow">Estimate your project</a>
       </div>
     </div>
   </section>

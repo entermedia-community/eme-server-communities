@@ -77,3 +77,8 @@
   .pb-grid { display: block; }
   .pb-doc { border: 0; box-shadow: none; padding: 0; }
 }
+
+.pb-logo { display: block; height: 44px; width: auto; max-width: 100%; justify-self: start; margin-bottom: 14px; }
+.pb-form .pb-logo { height: 32px; margin: 0; }
+.pb-logo[hidden] { display: none; }
+.pb-table tr:last-child td { font-size: 1.15rem; padding-top: 16px; }

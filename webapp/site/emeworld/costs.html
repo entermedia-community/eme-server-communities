@@ -8,14 +8,14 @@
       "url": "https://eme.world/costs.html",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any web browser",
-      "description": "An AI assisted proposal builder for AI consultants and agencies. Pick your value added services, set your prices and your markup on Custom Sprints, and get a client ready proposal to print, save as PDF or refine with eME.",
+      "description": "An AI assisted proposal builder for AI consultants and agencies. Pick your value added services, set your prices, and get a client ready proposal to print, save as PDF or refine with eME.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
       "publisher": { "@type": "Organization", "name": "EME World", "url": "https://eme.world" }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "How do agencies price eME work for their clients?", "acceptedAnswer": { "@type": "Answer", "text": "Agencies add their own markup to each $1,500 Custom Sprint and charge for their own services, such as project management, requirements and skill gathering, pilot projects, end user training and application support. Hosting is $149 per month per client, billed directly to the client by EME World where possible." } },
+        { "@type": "Question", "name": "How do agencies price eME work for their clients?", "acceptedAnswer": { "@type": "Answer", "text": "Agencies charge for their own services, such as project management, requirements and skill gathering, pilot projects, end user training, and AI based setup and coaching. EME Provided Sprints are $1,500 each. Hosting is $149 per month per client, billed directly to the client by EME World where possible." } },
         { "@type": "Question", "name": "Does my client see my costs?", "acceptedAnswer": { "@type": "Answer", "text": "No. The proposal shows your prices. Your earnings panel stays on your screen and is left out when you print or copy the proposal." } }
       ]
     }
@@ -42,6 +42,7 @@
 
         <fieldset>
           <legend><span>1</span>Your agency</legend>
+          <img class="pb-logo" alt="" hidden>
           <label>Agency name<input name="agency" placeholder="Bright Path AI" autocomplete="organization"></label>
           <label>Your name<input name="author" placeholder="Alex Rivera" autocomplete="name"></label>
           <label>Email<input name="email" type="email" placeholder="alex@brightpath.ai" autocomplete="email"></label>
@@ -60,15 +61,12 @@
         </fieldset>
 
         <fieldset>
-          <legend><span>4</span>Build and hosting</legend>
-          <div class="pb-row">
-            <label>Custom Sprints<input name="sprints" type="number" min="0" max="20" value="1"></label>
-            <label>Your markup on sprints<span class="pb-unit"><input name="markup" type="number" min="0" max="500" value="60">%</span></label>
-          </div>
-          <p class="pb-hint">Each Custom Sprint costs you $1,500. Your client sees <strong id="pb-sprint-price">$2,400</strong> per sprint.</p>
+          <legend><span>4</span>Provided by EME</legend>
+          <label>EME Provided Sprints<input name="sprints" type="number" min="0" max="20" value="1"></label>
+          <p class="pb-hint">Each sprint is $1,500. The proposal also includes 12 months of hosting, $1,788.</p>
           <div class="pb-radio" role="radiogroup" aria-label="Hosting">
             <label><input type="radio" name="hosting" value="direct" checked> EME World bills hosting to my client ($149 a month)</label>
-            <label><input type="radio" name="hosting" value="included"> Include hosting in my monthly price</label>
+            <label><input type="radio" name="hosting" value="included"> I bill my client for hosting</label>
           </div>
           <label>Proposal valid for<span class="pb-unit"><input name="valid" type="number" min="1" max="365" value="30">days</span></label>
         </fieldset>
@@ -77,10 +75,8 @@
           <h2>Your earnings</h2>
           <p class="pb-note">Only you see this. It is left out when you print or copy.</p>
           <dl>
-            <div><dt>Markup on sprints</dt><dd id="pb-e-markup">$900</dd></div>
-            <div><dt>Your one time services</dt><dd id="pb-e-setup">$3,240</dd></div>
-            <div class="pb-total"><dt>One time</dt><dd id="pb-e-once">$4,140</dd></div>
-            <div class="pb-total"><dt>Every month</dt><dd id="pb-e-month">$400</dd></div>
+            <div class="pb-total"><dt>One time</dt><dd id="pb-e-once">$0</dd></div>
+            <div class="pb-total"><dt>Every month</dt><dd id="pb-e-month">$1,000</dd></div>
           </dl>
         </div>
       </form>
@@ -94,6 +90,7 @@
 
         <article class="pb-doc" id="pb-doc" aria-label="Proposal preview">
           <header>
+            <img class="pb-logo" alt="" hidden>
             <p class="pb-kicker">Proposal</p>
             <h2 id="pb-d-title">eME solutions for your client</h2>
             <p class="pb-meta" id="pb-d-meta"></p>
@@ -139,7 +136,7 @@
       <span class="eyebrow">Questions</span>
       <h2 id="pb-faq">How agencies earn with eME</h2>
       <div class="faq">
-        <details><summary>How do I earn with eME?</summary><p>You add your own markup to each $1,500 Custom Sprint, and you charge for your own services, such as project management, requirements and skill gathering, pilot projects, end user training and application support. Hosting is $149 per month per client, billed directly to your client by EME World where possible.</p></details>
+        <details><summary>How do I earn with eME?</summary><p>You charge for your own services, such as project management, requirements and skill gathering, pilot projects, end user training, and AI based setup and coaching. EME Provided Sprints are $1,500 each. Hosting is $149 per month per client, billed directly to your client by EME World where possible.</p></details>
         <details><summary>Does my client see my costs?</summary><p>No. The proposal shows your prices. Your earnings panel stays on your screen and is left out when you print or copy.</p></details>
         <details><summary>How does eME help write the proposal?</summary><p>The builder drafts the proposal from your choices. Ask eME to write it, and it rewrites the summary and service descriptions in your voice for your client's industry.</p></details>
         <details><summary>Can I add my own logo?</summary><p>Print to PDF and add it in your own template, or ask eME to prepare the proposal in your agency's style.</p></details>
@@ -149,4 +146,4 @@
 
 </main>
 
-<script src="./theme/javascript/proposal.js?v=3" defer></script>
+<script src="./theme/javascript/proposal.js?v=12" defer></script>

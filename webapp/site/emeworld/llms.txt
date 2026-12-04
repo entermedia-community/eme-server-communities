@@ -10,7 +10,7 @@ Key facts:
 
 ## Pages
 
-- [Home](https://eme.world/): A digital assistant personalized to the way your business works. Enterprise quality, maintainable apps. Pricing for consultants and agencies: Open Source Community $0 (self hosted), eME Hosting Only $149 per month per client (a private server for each client), Custom Solution Sprint $1,500 per sprint (versus $30,000 or more for a typical custom mobile app), which agencies can mark up in their own proposals. Agencies building on eME include GenAI Labs, Level Up and TrazerEdge.
+- [Home](https://eme.world/): A digital assistant personalized to the way your business works. Enterprise quality, maintainable apps. Pricing: Open Source Community $0 (self hosted), eME Hosting Only $149 per month, available to anyone (a private server), Custom Solution Sprint $1,500 per sprint, available only through qualified agencies (versus $30,000 or more for a typical custom mobile app), which agencies can mark up in their own proposals. Agencies building on eME include GenAI Labs, Level Up and TrazerEdge.
 - [Solutions](https://eme.world/ai-solutions-for-agencies.html): Searchable index of eME solution recipes by market and technology, and pages on common agency problems. Each solution is a recipe of integrations, skills and plugins, with a prompt that vibe codes it in eME.
 - [Field Operations Dashboard](https://eme.world/vibe-coded/field-service.html): Solution recipe for field service companies. Technician jobs, photo check in, live crew schedule.
 - [Front Desk Assistant](https://eme.world/vibe-coded/clinic-front-desk.html): Solution recipe for clinics. Reminders, check in, fewer no shows.
@@ -24,7 +24,6 @@ Key facts:
 - [When client automations keep breaking](https://eme.world/fix-broken-automations.html): eME as an alternative to fragile chains of automation tools and webhooks.
 - [Passing a client's IT security review](https://eme.world/fix-it-security-review.html): One isolated system, enterprise Java, LGPL open source, no big tech AI dependency.
 - [A white label mobile app without coding](https://eme.world/fix-white-label-mobile-app.html): Branded web and mobile apps for clients for $1,500, not $30,000.
-- [Proposal builder](https://eme.world/costs.html): An AI assisted proposal builder for agencies. Pick eME solution recipes for a client, set your markup on $1,500 Custom Sprints and your own setup and support, and get a client ready proposal to print or refine with eME. Hosting is $149 per month per client, billed directly by EME World where possible.
 - [eME Pro](https://eme.world/pro.html): A custom AI server and employee app, built by AI around one business and hosted by EME World. $1500 to install, then $150 per month hosting.
 - [eME Pro architecture](https://eme.world/architecture.html): EME World is the parent server with People and Teams. Each connected eME Server has its own Server Chat Welcome, Collections, Tutorials and Data Tools.
 - [Developers](https://eme.world/developers.html): Tutorial for setting up an eME Server and customizing it with OpenCode and AI coding agents.
