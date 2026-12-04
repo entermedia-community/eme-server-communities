@@ -30,6 +30,10 @@ Key facts:
 - [Developers](https://eme.world/developers.html): Tutorial for setting up an eME Server and customizing it with OpenCode and AI coding agents.
 - [Technology Stack](https://eme.world/technology-stack.html): The eME technology stack, made easy to use. One self contained server on enterprise Java, Docker and Linux, Flutter apps for web, iPhone and Android, apps built and changed by chatting, SSO with Microsoft, Google or OAuth 2, and Open API and MCP connections. Open source under the LGPL.
 
+- [AI native operations](https://eme.world/ai-native-operations.html): Featured consultant GenAI Labs. AI agents for mid size organizations, people in the loop.
+- [Technology talent and training](https://eme.world/tech-talent-training.html): Featured consultant Level Up, Guatemala. Recruitment, courses and bootcamps.
+- [Drupal and content technology](https://eme.world/drupal-content-technology.html): Featured consultant TrazerEdge. Drupal, digital asset management and publishing workflows.
+
 ## Optional
 
 - [Source code](https://github.com/entermedia-community/eme-server): The open source eME Server.

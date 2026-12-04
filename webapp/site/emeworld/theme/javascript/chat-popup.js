@@ -29,6 +29,17 @@
     "For now you can open the full eME app or request a meeting and our team will answer.";
 
   var launcher, panel, log, input, promptsBox;
+  var persona = null; // set from data-chat-persona on pages with their own sales chat
+
+  function pagePersona() {
+    var holder = document.querySelector("[data-chat-persona]");
+    if (!holder) return null;
+    try { return JSON.parse(holder.getAttribute("data-chat-persona")); } catch (e) { return null; }
+  }
+
+  function initials(name) {
+    return /^e[A-Z]/.test(name) ? name.slice(0, 2) : name.charAt(0);
+  }
 
   function el(tag, attrs, text) {
     var node = document.createElement(tag);
@@ -54,6 +65,12 @@
   }
 
   function addPlaceholderReply() {
+    if (persona) {
+      var own = addMessage("bot", "Thanks for your question. Live chat is being set up on this page. For now you can reach the team directly.\n");
+      own.appendChild(el("a", { href: persona.contact, rel: "noopener" }, "Contact " + persona.company));
+      log.scrollTop = log.scrollHeight;
+      return;
+    }
     var msg = addMessage("bot", PLACEHOLDER_REPLY + "\n");
     var app = el("a", { href: "/site/app" }, "Open eME");
     var meet = el("a", { href: "#open-schedule-meeting" }, "Request a meeting");
@@ -94,25 +111,29 @@
   }
 
   function build() {
+    persona = pagePersona();
+    var who = persona ? persona.name : "eChristopher B.";
     launcher = el("button", { type: "button", "class": "eme-chat-launch", "aria-controls": "eme-chat", "aria-expanded": "false" });
     launcher.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><span>Talk to eME</span>';
+    if (persona) launcher.querySelector("span").textContent = persona.company === persona.name ? "Chat" : "Chat with " + (persona.name.indexOf(persona.company) === 0 ? "sales" : persona.name);
     var face = el("img", { src: AVATAR, alt: "", "class": "eme-chat-launch-photo" });
     face.addEventListener("error", function () { face.remove(); });
-    launcher.insertBefore(face, launcher.firstChild);
+    if (!persona) launcher.insertBefore(face, launcher.firstChild); // the photo is Christopher's only
 
-    panel = el("section", { id: "eme-chat", "class": "eme-chat", role: "dialog", "aria-label": "Chat with eChristopher B." });
+    panel = el("section", { id: "eme-chat", "class": "eme-chat", role: "dialog", "aria-label": "Chat with " + who });
     panel.hidden = true;
 
     var head = el("header", { "class": "eme-chat-head" });
-    var avatar = el("div", { "class": "eme-chat-avatar", "aria-hidden": "true" }, "eCB");
+    var avatar = el("div", { "class": "eme-chat-avatar", "aria-hidden": "true" }, persona ? initials(who) : "eCB");
     var photo = el("img", { src: AVATAR, alt: "" });
     photo.addEventListener("error", function () { photo.remove(); });
-    avatar.appendChild(photo);
+    if (!persona) avatar.appendChild(photo);
     head.appendChild(avatar);
     var title = el("div", { "class": "eme-chat-title" });
-    title.appendChild(el("strong", null, "eChristopher B."));
+    title.appendChild(el("strong", null, who));
+    if (persona) title.appendChild(el("span", null, "Sales, " + persona.company));
     head.appendChild(title);
     var closeBtn = el("button", { type: "button", "class": "eme-chat-close", "aria-label": "Close chat" }, "×");
     head.appendChild(closeBtn);
@@ -127,7 +148,7 @@
     });
 
     var form = el("form", { "class": "eme-chat-form" });
-    input = el("input", { type: "text", name: "message", placeholder: "Ask eChristopher a question", "aria-label": "Your message", autocomplete: "off" });
+    input = el("input", { type: "text", name: "message", placeholder: persona ? "Ask a question" : "Ask eChristopher a question", "aria-label": "Your message", autocomplete: "off" });
     form.appendChild(input);
     form.appendChild(el("button", { type: "submit" }, "Send"));
 
@@ -140,7 +161,9 @@
     document.body.appendChild(launcher);
     document.body.appendChild(panel);
 
-    addMessage("bot", WELCOME);
+    addMessage("bot", persona ? persona.welcome : WELCOME);
+    // open on arrival, without taking focus; small screens keep the button so the page stays readable
+    if (persona && persona.open && window.matchMedia("(min-width: 900px)").matches) show();
 
     launcher.addEventListener("click", function () { open(); });
     closeBtn.addEventListener("click", close);

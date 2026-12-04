@@ -530,3 +530,11 @@ section[id] { scroll-margin-top: 80px; }
   .ag-carousel.is-live { grid-template-columns: minmax(0, 1fr); }
   .ag-thumbs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; gap: 8px; align-items: center; order: 1; margin-bottom: 0; }
 }
+
+/* Featured consultant landing pages */
+.cl-hero .wrap { display: block; }
+.cl-logo { display: flex; align-items: center; gap: 12px; margin: 0 0 1.6rem; }
+.cl-logo img { height: 48px; width: auto; max-width: 100%; }
+.cl-logo b { font-weight: 600; font-size: 1.45rem; color: var(--ink); }
+.cl-hero h1 { max-width: 18ch; }
+.sb-hero.cl-hero .lead { max-width: 52ch; }
