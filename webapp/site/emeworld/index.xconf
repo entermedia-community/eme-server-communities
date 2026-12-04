@@ -3,10 +3,10 @@
 <page>
   <layout>/${applicationid}/theme/layouts/sitepage.html</layout>
   <inner-layout />
-  <property name="pagetitle">eME | No code AI platform for consultants and agencies | EME World</property>
-  <property name="metadescription">Sell custom AI apps to your clients without code. eME gives each client a white label web and mobile app, a live dashboard and an Electronic Me assistant for every employee. Self contained, enterprise Java, LGPL open source. $1,500 custom sprints instead of $30,000 apps.</property>
+  <property name="pagetitle">eME | A digital assistant personalized to the way your business works | EME World</property>
+  <property name="metadescription">A digital assistant personalized to the way your business works. Maintainable web and mobile apps built with enterprise best practices, open source under the LGPL, delivered by AI consultants and agencies.</property>
   <property name="keywords">no code AI platform for consultants, white label AI mobile app builder for agencies, AI automation agency platform, self hosted AI platform for small business operations, Electronic Me, eME, Flutter web and mobile app, LGPL open source AI, enterprise Java AI</property>
   <property name="canonical">https://eme.world/</property>
   <property name="navkey">home</property>
-  <property name="ogimage">/overview/eme-pie.png</property>
+  <property name="ogimage">/overview/eme-share.png</property>
 </page>

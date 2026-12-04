@@ -10,7 +10,7 @@ Keep copy in plain English, spell the brand eME, license is LGPL. Never put a ba
 import html, json, os, re
 
 SITE = 'https://eme.world/'
-CSSV = '27'  # must match the extracss ?v= in theme/layouts/sitepage.html (cache busting)
+CSSV = '34'  # must match the extracss ?v= in theme/layouts/sitepage.html (cache busting)
 E = html.escape
 
 MEETING = 'href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow"'

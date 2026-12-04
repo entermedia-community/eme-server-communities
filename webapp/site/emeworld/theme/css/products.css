@@ -463,8 +463,8 @@ section[id] { scroll-margin-top: 80px; }
 .ag-eme-points h3 { margin: 0 0 .2em; }
 
 /* Build section: copy on the left, OpenCode chat mock up on the right */
-.ag-build { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-.ag-build .ag-modes-intro { margin-top: 0; max-width: none; }
+.ag-build { display: grid; gap: 2.4rem; }
+.ag-build .ag-modes-intro { margin-top: 0; }
 .oc-mock { margin: 0; }
 .oc-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #131a26; border: 1px solid #263044; border-bottom: 0; border-radius: 14px 14px 0 0; color: #c8d0de; font-size: .82rem; }
 .oc-dots { display: flex; gap: 6px; }
@@ -482,9 +482,24 @@ section[id] { scroll-margin-top: 80px; }
 .oc-tool.ok { border-color: #2f4a2b; }
 .oc-input { padding: 12px 14px; background: #0d131d; border: 1px solid #263044; border-top: 1px solid #263044; border-radius: 0 0 14px 14px; color: #6f7b90; font-size: .88rem; box-shadow: 0 18px 40px rgba(10,26,51,.14); }
 .oc-mock .dev-cap { margin-top: 12px; }
-@media (max-width: 900px) { .ag-build { grid-template-columns: 1fr; } }
-.ag-build-art { display: grid; gap: 28px; }
+/* under the text: the OpenCode chat beside the Clinic Queue report */
+.ag-build-art { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .ag-build-art { grid-template-columns: minmax(0, 1fr); } }
 .oc-report { margin: 0; }
 .oc-report .dev-cap { margin-top: 12px; }
 .ag-price-fig { margin: 2rem 0 0; max-width: 880px; }
 .ag-price-fig img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 20px; }
+
+/* Home: Why eME, open rows divided by thin rules */
+.ag-why { margin-top: 2rem; max-width: 980px; }
+.ag-why > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 12px 48px; padding: 28px 0; border-top: 1px solid var(--line); }
+.ag-why h3 { margin: 0; }
+.ag-why p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+@media (max-width: 800px) { .ag-why > div { grid-template-columns: 1fr; } }
+.ag-hero .ag-points { margin: 0 0 1.6rem; }
+.ag-end-actions { justify-content: center; margin-top: 1.6rem; }
+
+/* Home: featured app screenshots, open with no boxes */
+.ag-shots img { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: contain; background: #0f1117; border-radius: 12px; margin-bottom: 14px; }
+.ag-shots strong { display: block; font-weight: 500; font-size: 1.2rem; color: var(--ink); margin-bottom: .3em; }
+.ag-shots span { color: var(--muted); }

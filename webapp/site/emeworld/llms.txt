@@ -1,15 +1,16 @@
 # EME World
 
-> EME World is a 501(c)(3) Foundation that provides an open source, human guided AI harness for organizations, governments and communities. Everyone gets a free My eME, a chat platform with their own AI digital twin (an eME Profile). Trusted by the United Nations, Yale and the Canadian Broadcasting Corporation (CBC).
+> eME is a digital assistant personalized to the way your business works. EME World builds it with enterprise best practices so apps stay maintainable, and works through AI consultants and automation agencies.
 
 Key facts:
-- 100% open source under the LGPL. Runs on Linux, Docker and Git.
-- AI runs on dedicated hardware at a flat rate. Unlimited tokens, no usage charges, full data privacy, no vendor lock in.
-- Hosting, open AI models, dedicated GPU and cloud storage are included.
+- Everyone gets a digital assistant (an Electronic Me) that mirrors and improves how they work and handles the routine.
+- A professional checks what the AI builds, with EME engineers behind them.
+- Self contained enterprise Java server. Flutter apps for web, iPhone and Android.
+- Open source under the LGPL.
 
 ## Pages
 
-- [Home](https://eme.world/): eME for AI consultants and automation agencies who do not code. Each client gets a branded Flutter app that runs in the browser and on iPhone and Android, a live operations dashboard and an Electronic Me assistant for every employee (Christopher gets e-Christopher), on a self contained enterprise Java server. Open source under the LGPL. Chat based in three ways: a builder chat to customize apps with the AI model you choose (Qwen, DeepSeek, OpenAI or Claude), a customer chat with limited permissions and scope, and MCP server and client services for outside chat systems. Pricing: Open Source Community $0 (self hosted), eME Hosting Only $149 per month per client (an Autonomous Private Server for each client), customized by the agency through chat and billed directly to the client where possible, Custom Solution Sprint $1,500 one time (versus $30,000 or more for a typical custom mobile app), which agencies can mark up in their own client proposals. Agencies building on eME include GenAI Labs, Level Up and TrazerEdge.
+- [Home](https://eme.world/): A digital assistant personalized to the way your business works. Enterprise quality, maintainable apps. Pricing for consultants and agencies: Open Source Community $0 (self hosted), eME Hosting Only $149 per month per client (a private server for each client), Custom Solution Sprint $1,500 per sprint (versus $30,000 or more for a typical custom mobile app), which agencies can mark up in their own proposals. Agencies building on eME include GenAI Labs, Level Up and TrazerEdge.
 - [Solutions](https://eme.world/ai-solutions-for-agencies.html): Searchable index of eME solution recipes by market and technology, and pages on common agency problems. Each solution is a recipe of integrations, skills and plugins, with a prompt that vibe codes it in eME.
 - [Field Operations Dashboard](https://eme.world/vibe-coded/field-service.html): Solution recipe for field service companies. Technician jobs, photo check in, live crew schedule.
 - [Front Desk Assistant](https://eme.world/vibe-coded/clinic-front-desk.html): Solution recipe for clinics. Reminders, check in, fewer no shows.

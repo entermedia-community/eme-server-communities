@@ -23,6 +23,12 @@ main .dark .ag-agencies li, main .dark .features li, main .dark .card { border-t
 main .ag-apps a:hover strong, main .ag-apps a:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
 /* the owner asked for a line around the first pricing column */
 main .tier.pick { padding-left: 16px; padding-right: 16px; border-radius: var(--radius); }
-main .tier-art { display: block; width: 100%; height: auto; margin-bottom: 1rem; }
+/* home pricing: a vertical bar beside each tier shows its cost against the $1,500 sprint */
+main .cost-bars .tier { position: relative; padding: 0 0 0 30px; }
+main .cost-bars .tier.pick { outline: 0; padding: 0 0 0 30px; border-radius: 0; }
+main .cost-bars .tier::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: linear-gradient(to top, var(--ink) var(--cost, 0%), rgba(10,26,51,.13) var(--cost, 0%)); }
+main .cost-bars .tier:nth-child(1) { --cost: 100%; }
+main .cost-bars .tier:nth-child(2) { --cost: 10%; }
+main .cost-bars .tier .amt + ul { margin-top: 1.2em; }
 /* dark sections have their own, more specific card rules */
 main .dark .card, main .dark .features li, main .dark .ag-agencies li { background: transparent; border: 0; border-radius: 0; border-top: 1px solid rgba(255,255,255,.16); }
