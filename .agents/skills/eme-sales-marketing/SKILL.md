@@ -5,7 +5,7 @@ description: Use when planning or writing sales and marketing for EME (intros, o
 
 # EME sales and marketing playbook
 
-Source: transcript of `webapp/site/emeworld/proposals/recordings/browser_recording_20261111_110943-transcript.txt` (clips with timestamps below). The lessons are from the clips. The "For EME" lines are suggestions, not facts from the recording. Follow `eme-brand-voice` for all wording (no em dashes, short, bold key words, EME Profile not persona).
+Source: transcript of `webapp/site/emeworld/proposals/recordings/browser_recording_20261111_110943-transcript.txt` (clips with timestamps below). The lessons are from the clips. The "For EME" lines are suggestions, not facts from the recording. Follow `eme-brand-voice` for all wording (no em dashes, short, no bold in body text, eME Profile not persona). Current offers are in `eme-website-goals`.
 
 ## 1. Introduce with value, not a title (0:00)
 - Step 1, start with value: a promise, not a job title. "I help teams hit impossible deadlines without burning out" beats "senior project manager".
@@ -23,7 +23,7 @@ Source: transcript of `webapp/site/emeworld/proposals/recordings/browser_recordi
 - Fix: every buyer gets an onboarding call with a team member. Between purchase and call they watch a short video that pre-frames the call. For more: add a 7 day gap and homework between call 1 and call 2.
 - That is where the $3,000 to $8,000 offer is sold.
 - Use bridge language that connects product one to product two.
-- For EME: free or low-cost server/skill entry, then onboarding call, then a paid setup, hosting or custom skills package. Keep the open source stack as the trust builder.
+- For EME: open source or $149 hosting as the entry, then an onboarding call, then a $1,500 Custom Solution Sprint through an agency. Keep the open source stack as the trust builder.
 
 ## 4. Never sell the pen (3:25)
 - Ask what is going on in the prospect's life. Only if the product matches the need, present it as the solution.

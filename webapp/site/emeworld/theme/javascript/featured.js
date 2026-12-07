@@ -1,12 +1,14 @@
-/* Featured eME apps carousel: thumbnails on the left, slow cycling, click the screen to view it larger.
+/* App carousel: labelled thumbnails along the top, slow cycling. A screen that links to a picture opens larger;
+   any other link is followed. window.emeCarousel(root) builds one and returns a function that stops it.
    Without this script the slides simply show one under another. */
 (function () {
   "use strict";
   var DELAY = 7000;
-  var root = document.querySelector("[data-carousel]");
-  if (!root) return;
+
+  function setup(root) {
   var slides = [].slice.call(root.querySelectorAll(".ag-slides > li"));
-  if (slides.length < 2) return;
+  if (!slides.length) return function () {};
+  var several = slides.length > 1;
 
   var current = 0, timer = null, hover = false, focus = false;
   var stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -27,6 +29,7 @@
     img.src = slide.querySelector("img").getAttribute("data-thumb");
     img.alt = "";
     b.appendChild(img);
+    b.appendChild(make("span", "", slide.querySelector("strong").textContent));
     b.addEventListener("click", function () { show(i); schedule(); });
     nav.appendChild(b);
     return b;
@@ -34,7 +37,7 @@
   var pause = make("button", "ag-pause");
   pause.type = "button";
   pause.addEventListener("click", function () { stopped = !stopped; label(); schedule(); });
-  nav.appendChild(pause);
+  if (several) nav.appendChild(pause);
   root.insertBefore(nav, root.firstChild);
   root.classList.add("is-live");
 
@@ -50,6 +53,8 @@
   dialog.addEventListener("close", schedule);
 
   slides.forEach(function (slide) {
+    if (!/\.(png|jpe?g|webp)(\?|$)/.test(slide.querySelector("a").getAttribute("href"))) return;
+    slide.querySelector("a").classList.add("ag-zoom");
     slide.querySelector("a").addEventListener("click", function (e) {
       if (!dialog.showModal) return; // old browsers follow the link to the picture
       e.preventDefault();
@@ -74,7 +79,7 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (stopped || hover || focus || dialog.open) return;
+    if (!several || stopped || hover || focus || dialog.open) return;
     timer = setTimeout(function () { show(current + 1); schedule(); }, DELAY);
   }
 
@@ -87,4 +92,10 @@
   show(0);
   label();
   schedule();
+  return function () { clearTimeout(timer); stopped = true; dialog.remove(); };
+  }
+
+  window.emeCarousel = setup;
+  var first = document.querySelector("[data-carousel]");
+  if (first) setup(first);
 })();

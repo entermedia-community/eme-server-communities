@@ -11,7 +11,7 @@
       "sameAs": [
         "https://github.com/entermedia-community/eme-server"
       ],
-      "description": "EME World makes eME. A digital assistant personalized to the way your business works. Built with enterprise best practices and open source under the LGPL."
+      "description": "EME World makes eME. A digital assistant personalized to the way businesses work. Built with enterprise best practices and open source under the LGPL."
     },
     {
       "@type": "SoftwareApplication",
@@ -21,7 +21,7 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, iOS, Android",
       "license": "https://www.gnu.org/licenses/lgpl-3.0.html",
-      "description": "A digital assistant personalized to the way your business works. Maintainable apps for the browser, iPhone and Android, built with enterprise best practices on a self contained Java server.",
+      "description": "A digital assistant personalized to the way businesses work. Maintainable apps for the browser, iPhone and Android, built with enterprise best practices on a self contained Java server.",
       "offers": [
         {
           "@type": "Offer",
@@ -54,10 +54,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "What is an Electronic Me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An AI counterpart for each employee that handles routine work while the person stays in charge."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Who checks what the AI builds?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A professional does. Your consultant reviews the work, enterprise best practices keep it maintainable, and EME engineers back your consultant."
+            "text": "Your consultant makes the updates and checks them carefully. eME then double checks each edit to make sure nothing breaks, and EME tech support steps in when more help is needed."
           }
         },
         {
@@ -65,15 +73,7 @@
           "name": "How do I build client apps?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You set up and change client apps by chatting with eME. When a client needs something unique, our engineers build it in a $1,500 Custom Sprint, available only through qualified agencies."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is an Electronic Me?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "eME is short for Electronic Me. Each employee gets an AI counterpart, like e-Christopher for Christopher, that handles routine follow ups, field reports and data entry while the person stays in charge."
+            "text": "By chatting. Unique needs go to a $1,500 Custom Sprint, through qualified agencies."
           }
         },
         {
@@ -81,23 +81,7 @@
           "name": "Does it work on phones and in the browser?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. eME apps are built with Flutter, so one app runs in a web browser and on iPhone and Android."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why does it matter that eME runs on Java?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Java is the same proven foundation that banks, universities and large institutions rely on. It keeps client systems stable for years and makes conversations with a client's IT department much easier."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What does LGPL open source mean for my clients?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The code is open and stays open for good. Your clients own their system and always keep the freedom to choose."
+            "text": "Yes. One Flutter app runs in the browser and on iPhone and Android."
           }
         },
         {
@@ -105,7 +89,23 @@
           "name": "Which AI models can I use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You choose the model for each client: Qwen, DeepSeek, OpenAI or Claude. eME also connects to other AI assistants through MCP, as a server or a client."
+            "text": "Qwen, DeepSeek, OpenAI or Claude, chosen per client. MCP connects other assistants."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does it matter that eME runs on Java?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is proven, stable for years, and familiar to IT departments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does LGPL open source mean for my clients?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The code stays open for good, and your clients own their system."
           }
         },
         {
@@ -113,7 +113,7 @@
           "name": "How do I earn with eME?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Build each Custom Sprint into your own proposal: our engineers deliver the work for $1,500, and you set the price your client sees. You also earn from the customization you do for each client."
+            "text": "Put each $1,500 Custom Sprint in your own proposal, and charge for your own services."
           }
         },
         {
@@ -121,7 +121,7 @@
           "name": "How is hosting billed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Hosting is available to anyone for $149 per month. For agency clients, we bill them directly where possible, so you can focus on building and customizing their app."
+            "text": "$149 per month, open to anyone. Agency clients are billed directly where possible."
           }
         }
       ]
@@ -130,7 +130,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="./theme/css/products.css?v=44">
+<link rel="stylesheet" href="./theme/css/products.css?v=52">
 
 <main>
 
@@ -138,7 +138,7 @@
     <div class="wrap">
       <div>
         <span class="eyebrow">For AI consultants and their clients</span>
-        <h1 id="ag-title">eME - digital assistants personalized to how businesses works</h1>
+        <h1 id="ag-title">A digital assistant personalized to the way businesses work</h1>
         <p class="lead">Clients and teams get a digital assistant that mirrors and improves how they work, and handles the routine. People stay in charge and get more done.</p>
         <div class="sb-actions">
           <a class="btn meeting-link" href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow">Request a meeting</a>
@@ -177,7 +177,7 @@
       <div class="ag-why">
         <div>
           <h3>Reliability you can build on</h3>
-          <p>eME is one self contained, well integrated system that behaves consistently and stays maintainable for years. A professional checks what the AI builds, with our enterprise engineers behind them.</p>
+          <p>eME is one self contained, well integrated system that behaves consistently and stays maintainable for years. Your consultant makes and checks the edits, eME double checks them to make sure nothing breaks, and our enterprise engineers are behind them.</p>
         </div>
         <div>
           <h3>Full ownership and autonomy</h3>
@@ -186,6 +186,10 @@
         <div>
           <h3>A more valuable business</h3>
           <p>A system shaped around the way you work, with your own knowledge base, is an asset. Like new equipment or a patent, it can add to what your business is worth and give you an edge.</p>
+        </div>
+        <div>
+          <h3>Creating instant business productivity</h3>
+          <p>Describe what your team needs in a chat and eME builds it. Changes go live right away, and every one is saved in Git so any mistake can be rolled back.</p>
         </div>
       </div>
     </div>
@@ -200,14 +204,16 @@
         <table class="compare">
           <thead><tr><th scope="col"><span class="visually-hidden">Question</span></th><th scope="col">Separate tools</th><th scope="col" class="hl">eME</th></tr></thead>
           <tbody>
-            <tr><th scope="row">How you build it</th><td>Connect several tools yourself</td><td class="hl yes">Enterprise best practices, with EME engineers behind it</td></tr>
-            <tr><th scope="row">Reliability</th><td>Depends on every tool in the chain</td><td class="hl yes">One self contained system on enterprise Java</td></tr>
-            <tr><th scope="row">Web and mobile app</th><td>A separate project, often $30,000 or more</td><td class="hl yes">Included. One Flutter app for browser, iPhone and Android</td></tr>
-            <tr><th scope="row">AI costs</th><td>Pay per use</td><td class="hl yes">Our own AI models at a flat price</td></tr>
-            <tr><th scope="row">IT review</th><td>One review for each vendor</td><td class="hl yes">One isolated system you own, on a trusted Java foundation</td></tr>
-            <tr><th scope="row">Ownership</th><td>Licensed from each vendor</td><td class="hl yes">Open source under the LGPL, yours for good</td></tr>
+            <tr><th scope="row">Enterprise best practices</th><td>Connect several tools yourself<span class="cmp-bar" role="img" aria-label="Separate tools: 40 out of 100"><i style="width:40%"></i></span></td><td class="hl yes">Enterprise best practices, with EME engineers behind it<span class="cmp-bar" role="img" aria-label="eME: 95 out of 100"><i style="width:95%"></i></span></td></tr>
+            <tr><th scope="row">Reliability you can build on</th><td>Depends on every tool in the chain<span class="cmp-bar" role="img" aria-label="Separate tools: 50 out of 100"><i style="width:50%"></i></span></td><td class="hl yes">One self contained system on enterprise Java<span class="cmp-bar" role="img" aria-label="eME: 95 out of 100"><i style="width:95%"></i></span></td></tr>
+            <tr><th scope="row">Web and mobile apps included</th><td>A separate project, often $30,000 or more<span class="cmp-bar" role="img" aria-label="Separate tools: 30 out of 100"><i style="width:30%"></i></span></td><td class="hl yes">Included. One Flutter app for browser, iPhone and Android<span class="cmp-bar" role="img" aria-label="eME: 100 out of 100"><i style="width:100%"></i></span></td></tr>
+            <tr><th scope="row">Predictable AI costs</th><td>Pay per use<span class="cmp-bar" role="img" aria-label="Separate tools: 40 out of 100"><i style="width:40%"></i></span></td><td class="hl yes">Our own AI models at a flat price<span class="cmp-bar" role="img" aria-label="eME: 100 out of 100"><i style="width:100%"></i></span></td></tr>
+            <tr><th scope="row">A simple IT review</th><td>One review for each vendor<span class="cmp-bar" role="img" aria-label="Separate tools: 30 out of 100"><i style="width:30%"></i></span></td><td class="hl yes">One isolated system you own, on a trusted Java foundation<span class="cmp-bar" role="img" aria-label="eME: 95 out of 100"><i style="width:95%"></i></span></td></tr>
+            <tr><th scope="row">Full ownership</th><td>Licensed from each vendor<span class="cmp-bar" role="img" aria-label="Separate tools: 30 out of 100"><i style="width:30%"></i></span></td><td class="hl yes">Open source under the LGPL, yours for good<span class="cmp-bar" role="img" aria-label="eME: 100 out of 100"><i style="width:100%"></i></span></td></tr>
+            <tr class="key"><th scope="row">Unlimited customization</th><td>Limited by what each vendor offers<span class="cmp-bar" role="img" aria-label="Separate tools: 35 out of 100"><i style="width:35%"></i></span></td><td class="hl yes">Change anything by AI chat, with no vendor in the way<span class="cmp-bar" role="img" aria-label="eME: 100 out of 100"><i style="width:100%"></i></span></td></tr>
           </tbody>
         </table>
+        <p class="cmp-note">Each bar shows how well the option meets the value. Bar lengths are illustrative.</p>
       </div>
     </div>
   </section>
@@ -216,15 +222,16 @@
 
 
     <div class="wrap">
-      <span class="eyebrow">How eME apps are built</span>
+      <span class="eyebrow">About eME apps</span>
       <div class="ag-build">
         <div class="ag-build-text">
         <div class="ag-modes-intro">
-          <h2 id="chat-based">Creating instant business productivity</h2>
+          <h2 id="chat-based">Make AI work the way you want</h2>
           <p>eME builds Flutter apps for the browser, iPhone and Android on a proven enterprise Java foundation. Choose the built-in AI models, or connect Claude, OpenAI, Qwen or DeepSeek.</p>
           <p>Over time, eME collects your business requirements and builds up an understanding of how your processes work. That knowledge is saved with the app as skills files, so every improvement starts from what has already been learned.</p>
+          <p>Continuous Integration (CI) keeps changes safe. Your team edits the app by AI chat right on the server, and each edit is checked in to Git, so any mistake can be rolled back.</p>
         </div>
-        <p class="more-link"><button type="button" class="ag-mode-ask" data-chat-open data-prompt="How are eME apps built and maintained?">Ask eME how apps are built</button></p>
+        <p class="ag-apps-cta"><a class="btn" href="./ai-solutions-for-agencies.html">See featured eME apps</a></p>
         </div>
       <div class="ag-build-art">
       <figure class="oc-mock">
@@ -247,23 +254,6 @@
       </figure>
       </div>
       </div>
-    </div>
-  </section>
-
-  <section class="band tint" id="sell" aria-labelledby="ag-sell">
-    <div class="wrap">
-      <span class="eyebrow">Solutions</span>
-      <h2 id="ag-sell">Featured eME apps</h2>
-      <p class="lead narrow">Real solutions built with eME.</p>
-      <div class="ag-carousel" data-carousel>
-        <ul class="ag-slides">
-          <li><strong>Media library</strong><a href="./overview/gallery/04_emedia.png?v=1" aria-label="View Media library larger"><img src="./overview/gallery/web/04_emedia.webp?v=1" data-thumb="./overview/gallery/thumbs/04_emedia.webp?v=1" width="1517" height="864" style="--r:1.7558" loading="lazy" alt="File library showing product photos in a list with folders, AI tags and filters"></a><span>Browse files by folder, search them and filter by tag, with tags suggested by AI.</span></li>
-          <li><strong>Agent job monitor</strong><a href="./overview/gallery/02_jobmonitor.png?v=2" aria-label="View Agent job monitor larger"><img src="./overview/gallery/web/02_jobmonitor.webp?v=1" data-thumb="./overview/gallery/thumbs/02_jobmonitor.webp?v=1" width="1517" height="864" style="--r:1.7558" loading="lazy" alt="Agent Job Monitor showing 1039 complete and 2 queued jobs, with the steps and log of an automated classification job"></a><span>Follow automated jobs as they run, with the status, steps and logs of each one in one view.</span></li>
-          <li><strong>Training coach</strong><a href="./overview/gallery/01_training.png?v=2" aria-label="View Training coach larger"><img src="./overview/gallery/web/01_training.webp?v=1" data-thumb="./overview/gallery/thumbs/01_training.webp?v=1" width="1069" height="968" style="--r:1.1043" loading="lazy" alt="Training screen in Spanish with a multiple choice question on human rights, a confidence rating and feedback from the AI tutor IRIS"></a><span>Staff practice course questions with an AI tutor that brings topics back until they stick.</span></li>
-          <li><strong>Flight mission profile</strong><a href="./overview/gallery/03_googlemap.png?v=3" aria-label="View Flight mission profile larger"><img src="./overview/gallery/web/03_googlemap.webp?v=1" data-thumb="./overview/gallery/thumbs/03_googlemap.webp?v=1" width="3054" height="2538" style="--r:1.2033" loading="lazy" alt="Mission profile with charts of height and speed by flight phase, a table of detected phases and the flight track on a map. Simulated data."></a><span>Review height and speed for each phase of a flight against set ranges, with the route on a map.</span></li>
-        </ul>
-      </div>
-      <p class="more-link"><a class="btn ghost" href="./ai-solutions-for-agencies.html">View more solutions</a></p>
     </div>
   </section>
 
@@ -328,19 +318,18 @@
 
   <section class="band" id="faq" aria-labelledby="ag-faq">
     <div class="wrap">
-      <span class="eyebrow">Questions</span>
-      <h2 id="ag-faq">Common questions</h2>
-      <div class="faq">
-        <details><summary>Who checks what the AI builds?</summary><p>A professional does. Your consultant reviews the work, enterprise best practices keep it maintainable, and EME engineers back your consultant.</p></details>
-        <details><summary>How do I build client apps?</summary><p>You set up and change client apps by chatting with eME. When a client needs something unique, our engineers build it in a $1,500 Custom Sprint, available only through qualified agencies.</p></details>
-        <details><summary>What is an Electronic Me?</summary><p>eME is short for Electronic Me. Each employee gets an AI counterpart, like e-Christopher for Christopher, that handles routine follow ups, field reports and data entry while the person stays in charge.</p></details>
-        <details><summary>Does it work on phones and in the browser?</summary><p>Yes. eME apps are built with Flutter, so one app runs in a web browser and on iPhone and Android.</p></details>
-        <details><summary>Why does it matter that eME runs on Java?</summary><p>Java is the same proven foundation that banks, universities and large institutions rely on. It keeps client systems stable for years and makes conversations with a client's IT department much easier.</p></details>
-        <details><summary>What does LGPL open source mean for my clients?</summary><p>The code is open and stays open for good. Your clients own their system and always keep the freedom to choose.</p></details>
-        <details><summary>Which AI models can I use?</summary><p>You choose the model for each client: Qwen, DeepSeek, OpenAI or Claude. eME also connects to other AI assistants through MCP, as a server or a client.</p></details>
-        <details><summary>How do I earn with eME?</summary><p>Build each Custom Sprint into your own proposal: our engineers deliver the work for $1,500, and you set the price your client sees. You also earn from the customization you do for each client.</p></details>
-        <details><summary>How is hosting billed?</summary><p>Hosting is available to anyone for $149 per month. For agency clients, we bill them directly where possible, so you can focus on building and customizing their app.</p></details>
-      </div>
+      <h2 id="ag-faq">FAQs</h2>
+      <dl class="glance">
+        <div><dt>What is an Electronic Me?</dt><dd>An AI counterpart for each employee that handles routine work while the person stays in charge.</dd></div>
+        <div><dt>Who checks what the AI builds?</dt><dd>Your consultant makes the updates and checks them carefully. eME then double checks each edit to make sure nothing breaks, and EME tech support steps in when more help is needed.</dd></div>
+        <div><dt>How do I build client apps?</dt><dd>By chatting. Unique needs go to a $1,500 Custom Sprint, through qualified agencies.</dd></div>
+        <div><dt>Does it work on phones and in the browser?</dt><dd>Yes. One Flutter app runs in the browser and on iPhone and Android.</dd></div>
+        <div><dt>Which AI models can I use?</dt><dd>Qwen, DeepSeek, OpenAI or Claude, chosen per client. MCP connects other assistants.</dd></div>
+        <div><dt>Why does it matter that eME runs on Java?</dt><dd>It is proven, stable for years, and familiar to IT departments.</dd></div>
+        <div><dt>What does LGPL open source mean for my clients?</dt><dd>The code stays open for good, and your clients own their system.</dd></div>
+        <div><dt>How do I earn with eME?</dt><dd>Put each $1,500 Custom Sprint in your own proposal, and charge for your own services.</dd></div>
+        <div><dt>How is hosting billed?</dt><dd>$149 per month, open to anyone. Agency clients are billed directly where possible.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -373,4 +362,3 @@
 
 </main>
 
-<script src="./theme/javascript/featured.js?v=3" defer></script>

@@ -1,19 +1,19 @@
 ---
 name: eme-brand-voice
-description: Use whenever you write or rewrite copy for EME World (web pages, graphics text, proposals, documents, chat blurbs, English or Spanish). Defines the voice, the four values with their exact wording, vocabulary to use and avoid, and the hard punctuation and naming rules the user has set (no em dashes, Foundation not nonprofit, short text, no bold inside text).
+description: Use whenever you write or rewrite copy for EME World (web pages, graphics text, proposals, documents, chat blurbs, English or Spanish). Defines the voice, the four values with their exact wording, vocabulary to use and avoid, and the hard punctuation and naming rules the user has set (no em dashes, company not Foundation, short text, no bold inside text, gains not pain, no contrast formulas).
 ---
 
 # EME brand voice
 
 ## Voice
 
-- Calm, warm, plain. Short sentences. Speak to leaders and communities, not engineers (the Developers page is the exception).
+- Calm, warm, plain. Short sentences. Speak to business people and the consultants who serve them, not engineers (the Developers page is the exception).
 - Human first: people decide, EME helps. Say "keeps humans in control", never "automates people away".
 - Concrete over grand. Name the thing: calendars, tickets, carpool, translation, transcripts.
 - Soft, not hype. No exclamation marks, no "revolutionary", no "disrupt".
-- Lead with the most compelling points and use few words. The user's steer on the home page was "most compelling parts only, not too many words": one line per idea, detail goes in cards.
-- Decide the amount of text yourself and keep it short. Chart and card blurbs are about 3 to 5 short lines.
-- **Never bold words inside body text** (paragraphs, card blurbs, lists, graphics text). Use plain text. Headings and labels carry the emphasis.
+- Lead with the most compelling points and use few words. The user's steer on the home page was "most compelling parts only, not too many words": one line per idea, detail goes in graphics, tables or open rows (the website has no cards).
+- Decide the amount of text yourself and keep it short. Chart blurbs are about 3 to 5 short lines.
+- **Never bold words inside body text** (paragraphs, lists, graphics text). Use plain text. Headings and labels carry the emphasis.
 
 ## The name eME
 
@@ -23,7 +23,7 @@ description: Use whenever you write or rewrite copy for EME World (web pages, gr
 - **Augment, not replace:** eME does not create synthetic agents. It augments the staff you have. Each person trains their own eME to be more productive and to lower their cognitive burden. Say "your team, with less on their minds", never "AI that does the job for you".
 - **One line to explain it:** "eME is short for electronic me. Like email, but for you."
 - **A person's eME is named after them:** a lowercase e, then their first name with a capital first letter, no space. Christopher's is **eChristopher**, Mike's is **eMike**, Tammy's is **eTammy**. This is the product standard. Never "EME Christopher", "e-Mike", "E Mike" or "emike". In a sentence: "eMike drafted the reply, and Mike sent it."
-- **Names built on it:** eME, My eME, your eME, eME Profile, eME Server, eME Salesbot, eME Team, eME Pro.
+- **Names built on it:** eME, My eME, your eME, eME Profile, eME Server, eME apps, eME Pro.
 - **Uppercase EME only in two places:** the logo, and the company name (EME World Inc., EME World). Everywhere else it is mixed case eME: products, features, people's eMEs, headings, nav, alt text, meta tags.
 - **Keep as is:** the domain eme.world, and code, file names, ids, env vars and URLs (`eme.sh`, `EME_USER`, `/site/emeworld/`). Do not rename them.
 - Translation keys in `_text_*.txt` files must match the `[[...]]` text in the HTML. Change both together, and leave keys used by plugin pages (for example `Powered by EME`) alone.
@@ -54,22 +54,19 @@ Respect for Time, Stronger Together, Light on the Earth, Open to Everyone.
 
 | Prefer | Avoid |
 |---|---|
-| eME, My eME, your eME (for a person's electronic me) | "the bot", "the chatbot" |
-| electronic me, digital twin, **eME Profile** (the entity name) | "clone", "avatar", "persona" |
-| AI Harness | "AI wrapper", "middleware" |
-| eME Server | "instance" in public copy |
-| eME (lowercase e) | "Eme", "E.M.E." (EME only in EME World Inc.) |
-| open source, 100% open source | "free software" (unless quoting) |
-| Collective Intelligence | "AGI", "superintelligence" |
-| humans in control, human guided | "autonomous", "hands off" |
-| augments your staff, lowers cognitive burden, more productive | "replaces staff", "AI employee", "digital worker", "synthetic agent", "cut headcount" |
-| EME World Inc., EME World | "Foundation", "Fundación", "nonprofit", "sin fines de lucro" |
-| flat rate, flat pricing, no caps on tokens, full data privacy | "pay per use", "usage fees", "token limits" (the AI API has flat pricing and no token caps) |
-| open source, open models, self hosted, independent of big tech providers (say all four together) | "partners with big tech", "powered by" a closed model |
+| eME, your eME, Electronic Me | "the bot", "persona", "clone" |
+| eME apps, solutions, solution recipes | "templates", "example apps", "ideas", "emify" |
+| AI chat | "vibe coded" as a selling line, "built by chatting" in headlines |
+| people stay in charge, more gets done | "replaces staff", "AI employee", "cut headcount" |
+| open source under the LGPL, yours for good | "Apache", "never locked in" |
+| your business, your team | repeating "your clients" outside reseller topics |
+| EME World Inc. | "Foundation", "Fundación", "nonprofit" |
+
+Say what the reader gains, not what they avoid. No contrast formulas ("One X, every Y", "X, not Y"). No competitor names in comparisons.
 
 ## Spanish
 
-Mirror the English meaning, same warmth. Keep product names (eME, Mi eME, AI Harness) as is. Explain eME as "yo electrónico". Use the
+Mirror the English meaning, same warmth. Keep product names (eME, Mi eME) as is. Explain eME as "yo electrónico". Use the
 `cumbre-de-cocreacion-*` files as the reference for tone.
 
 ## Quick check before you finish

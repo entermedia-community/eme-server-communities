@@ -5,7 +5,7 @@ description: Use when writing or speaking to IT departments, CIOs, infrastructur
 
 # Talking to IT departments about EME
 
-Wording, punctuation and vocabulary follow `eme-brand-voice` (no em dashes, company not Foundation, eME Profile, short text, no bold inside text). Names, positioning and proof points follow `eme-brand-story`. This skill only adds what is specific to IT: their needs, our framing and the technical facts. Do not repeat the home page pitch, the 30 capability cards or the harness diagram here. Point to them.
+Wording, punctuation and vocabulary follow `eme-brand-voice` (no em dashes, company not Foundation, eME Profile, short text, no bold inside text). Names, positioning and proof points follow `eme-brand-story`. This skill only adds what is specific to IT: their needs, our framing and the technical facts. Do not repeat the home page pitch here. Point to it.
 
 ## What IT leaders need
 
@@ -21,7 +21,7 @@ Wording, punctuation and vocabulary follow `eme-brand-voice` (no em dashes, comp
 ## How we frame EME for them
 
 1. **Lead with their problem, not our features.** Open with one of the needs above, then show how EME answers it.
-2. **One sentence:** EME is an open source AI platform you can run on your own server, with your own data, a flat price and humans approving the key actions.
+2. **One sentence:** eME is one self contained, open source (LGPL) system on enterprise Java that you can run on your own server, with your own data and people approving key actions.
 3. **Say "sovereign" and "self contained", not "revolutionary".** IT trusts boring and verifiable. Name the technology: Java, Linux, Docker, Git.
 4. **Humans in control is a governance feature.** Present it as approval gates on risky actions, not as a limit on the AI.
 5. **Show the exit.** Everything is files and open formats, so leaving is easy. That builds trust faster than any promise.
@@ -30,22 +30,22 @@ Wording, punctuation and vocabulary follow `eme-brand-voice` (no em dashes, comp
 
 ## Technical facts they ask about
 
-Source: `webapp/site/emeworld/architecture.html`, `overview/eme-object-architecture.svg` (EME Server Layered Architecture) and the `developers.html` tutorial. Do not add facts that are not in those sources or in the code.
+Source: `webapp/site/emeworld/technology-stack.html`, `architecture.html`, `overview/eme-object-architecture.svg` (EME Server Layered Architecture) and the `developers.html` tutorial. Do not add facts that are not in those sources or in the code.
 
 | Topic | Fact |
 |---|---|
-| **Stack** | Java server, Linux and Docker, 100% open source (repo: github.com/entermedia-community/eme-server) |
-| **Self contained** | Each EME Server runs on its own. The only harness built this way |
+| **Stack** | Java server, Linux and Docker, open source under the LGPL (repo: github.com/entermedia-community/eme-server) |
+| **Self contained** | Each EME Server runs on its own. |
 | **Search** | Embedded ElasticSearch with vector search, so nothing external to run |
 | **Storage** | Pages and data are files, versioned in Git. Easy to back up, diff and move |
-| **Models** | Model Connectors for Gemini, OpenAI, Ollama and Llama. A Qwen open source model is the default on EME hosted servers. Bring your own model through the connector or MCP |
+| **Models** | Model Connectors for eME's own models, hosted models (Claude, OpenAI, Qwen, DeepSeek) or local models, and MCP |
 | **Automation** | Skills and Agent Jobs run under a Job Manager. Skills are Java classes (see `create-java-ai-skill`) |
 | **Integration** | MCP server and client, the Open API (REST, OpenAI syntax compatible, no usage charge), Websockets. UN News connects to a Drupal CMS this way |
 | **Auth** | SSO with Microsoft, Google or any OAuth 2 provider. Also public and private key signatures, with login by emailed code, registered key or application password (see `mediadb-auth`) |
 | **Front ends** | Flutter for iOS, Android and web (EME.world, Data Tools) |
 | **Extending** | Plugins in Java and HTML. Page logic stays in Java classes, not scripts |
 | **Ops** | Docker, Git and Linux friendly. Deploy direct to a server from Git (see `deploy-eme-server`) |
-| **Cost to run** | Flat rate. Unlimited tokens on dedicated hardware. No per token fees |
+| **Cost to run** | Flat price on eME hardware. Hosting is $149 per month. Outside model providers bill their own way |
 
 ## Security and governance
 
@@ -59,11 +59,11 @@ Source: `webapp/site/emeworld/architecture.html`, `overview/eme-object-architect
 | Option | Good for | Notes |
 |---|---|---|
 | **My EME** | A person or small team trying it | Free (ask the user whether My eME stays free) |
-| **Hosted EME Server** | Teams who want it running without ops work | Hosting is sold by EME World Inc. ($150 per month with eME Pro). Consulting is quoted one on one |
+| **Hosted EME Server** | Teams who want it running without ops work | Hosting is sold by EME World Inc. ($149 per month, eME Hosting Only). Consulting is quoted one on one |
 | **Co-located dedicated hardware** | Teams who want their own hardware, run by EME | Dedicated GPUs and RAID storage, in professional data centers |
 | **Self hosted** | IT departments who want full control | Your Linux or Docker host, code from GitHub, deployed from Git |
 
-Keep prices current by reading `costs.html`. A sample managed deployment for UN News was written as a flat $4,500 per year including server, open models, a Drupal connector, dedicated GPU and storage, and updates. Confirm with the user before quoting it to a new customer.
+Current prices are in `eme-website-goals`. A sample managed deployment for UN News was written as a flat $4,500 per year including server, open models, a Drupal connector, dedicated GPU and storage, and updates. Confirm with the user before quoting it to a new customer.
 
 ## Pilot path (what we suggest to IT)
 
@@ -80,14 +80,14 @@ Keep prices current by reading `costs.html`. A sample managed deployment for UN 
 | Where does our data live? | On your EME Server, in files and an embedded index. You choose the host. It is never harvested |
 | Can we run it ourselves? | Yes. It is open source Java on Linux and Docker, deployed from Git |
 | Can we use our own models? | Yes, through the model connectors or MCP. Hosted servers default to an open source Qwen model |
-| What does it cost to grow? | The price is flat. There are no per token fees |
+| What does it cost to grow? | On eME models the price is flat |
 | What if we leave? | Export your data or move it to another EME Server |
 | Who approves risky actions? | A person, by design. That is the human in the loop gate |
 | How do we integrate? | Open API, MCP, and connectors such as Drupal |
 
 ## Not documented, do not claim
 
-Ask the user before stating any of these: SSO, LDAP or SAML support, compliance certifications (SOC 2, ISO 27001, HIPAA, GDPR statements), uptime SLAs, formal penetration test results, support response times, and the exact list of data center locations. Earlier notes mention regional nodes in the USA, Germany, India and England, with South America and Africa planned. Treat that list as unconfirmed until the user says it is current.
+SSO with Microsoft, Google or OAuth 2 is confirmed on the Technology Stack page. Ask the user before stating any of these: LDAP or SAML support, compliance certifications (SOC 2, ISO 27001, HIPAA, GDPR statements), uptime SLAs, formal penetration test results, support response times, and the exact list of data center locations. Earlier notes mention regional nodes in the USA, Germany, India and England, with South America and Africa planned. Treat that list as unconfirmed until the user says it is current.
 
 ## Avoid
 
@@ -102,5 +102,5 @@ Ask the user before stating any of these: SSO, LDAP or SAML support, compliance 
 - Code: github.com/entermedia-community/eme-server
 - Architecture page: `webapp/site/emeworld/architecture.html`
 - Developer tutorial: `webapp/site/emeworld/developers.html`
-- Budget page: `webapp/site/emeworld/costs.html`
+- Proposal builder (resellers only): `webapp/site/emeworld/costs.html`
 - Contact: EME World OSPO Team (details in `eme-brand-story`)

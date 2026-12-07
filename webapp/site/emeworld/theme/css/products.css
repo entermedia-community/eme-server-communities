@@ -134,6 +134,13 @@ svg.prod .bar-bg { fill: var(--tint); }
 .compare td { color: var(--body); }
 .compare .yes::before { content: ""; display: inline-block; width: 14px; height: 8px; border-left: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(-45deg) translateY(-3px); margin-right: 10px; }
 .compare .hl { background: rgba(10,26,51,.035); }
+.compare .key th, .compare .key td { padding-top: 26px; padding-bottom: 26px; font-size: 1.2rem; border-bottom: 1px solid var(--ink); }
+.compare .key th { color: var(--ink); }
+.compare .key { border-top: 1px solid var(--ink); }
+.cmp-bar { display: block; height: 12px; margin-top: 16px; background: rgba(10,26,51,.1); border-radius: 6px; overflow: hidden; }
+.cmp-bar i { display: block; height: 100%; background: var(--ink-soft); border-radius: 6px; }
+.compare .hl .cmp-bar i { background: var(--ink); }
+.compare .key td.hl { color: var(--ink); font-weight: 500; }
 
 /* What sets us apart */
 .apart { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0; margin-top: 2.4rem; border-top: 1px solid var(--ink); }
@@ -501,13 +508,14 @@ section[id] { scroll-margin-top: 80px; }
 
 /* Home: featured app carousel, thumbnails on the left */
 .ag-carousel { margin-top: 1rem; }
-#sell .lead { margin-bottom: 0; }
-.ag-carousel.is-live { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: end; }
+.ag-carousel.is-live { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
 .ag-slides { list-style: none; margin: 0; padding: 0; }
 .ag-slides li { margin-bottom: 2rem; }
 .ag-carousel.is-live .ag-slides li { margin: 0; }
 .ag-slides li[hidden] { display: none; }
-.ag-slides a { display: block; cursor: zoom-in; margin-top: 14px; }
+.ag-slides a { display: block; margin-top: 14px; }
+.ag-slides a.ag-zoom { cursor: zoom-in; }
+.ag-slides span a { display: inline; margin: 0; color: var(--ink); text-underline-offset: 4px; }
 /* whole screens, never cropped, all the same height: the widest shape fills the row, taller ones are narrower */
 .ag-slides img { display: block; width: min(100%, calc(100% * var(--r, 1.7558) / 1.7558)); height: auto; margin: 0; border: 1px solid var(--line); border-radius: 12px; }
 /* slides share one cell, so the carousel keeps the height of the tallest and the page stays still */
@@ -516,19 +524,21 @@ section[id] { scroll-margin-top: 80px; }
 .ag-carousel.is-live .ag-slides li[hidden] { visibility: hidden; }
 .ag-slides strong { display: block; font-weight: 500; font-size: 1.2rem; color: var(--ink); }
 .ag-slides span { display: block; margin-top: 14px; line-height: 28px; color: var(--muted); }
-.ag-thumbs { display: grid; gap: 12px; margin-bottom: 42px; }
+.ag-thumbs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
 .ag-thumbs button { font: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
-.ag-thumbs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: top left; border-radius: 8px; opacity: .5; outline: 2px solid transparent; outline-offset: 2px; }
-.ag-thumbs [aria-current="true"] img { opacity: 1; outline-color: var(--ink); }
-.ag-thumbs button:hover img, .ag-thumbs button:focus-visible img { opacity: 1; }
-.ag-thumbs .ag-pause { font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.ag-thumbs button:not(.ag-pause) { width: 160px; display: grid; gap: 8px; align-content: start; color: var(--ink); font-size: .9rem; line-height: 1.35; text-align: center; }
+.ag-thumbs img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: top left; border-radius: 8px; border: 1px solid var(--line); background: #fff; outline: 3px solid transparent; outline-offset: 2px; }
+.ag-thumbs [aria-current="true"] img { outline-color: var(--ink); }
+.ag-thumbs [aria-current="true"] span { font-weight: 600; }
+.ag-thumbs button:hover img, .ag-thumbs button:focus-visible img { border-color: var(--ink-soft); }
+.ag-thumbs .ag-pause { align-self: center; font-size: .85rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .ag-lightbox { padding: 12px; border: 0; border-radius: 14px; background: #0f1117; max-width: 96vw; max-height: 94vh; cursor: zoom-out; }
 .ag-lightbox::backdrop { background: rgba(10,26,51,.8); }
 .ag-lightbox img { display: block; height: auto; }
 .ag-lightbox button { display: block; margin: 0 0 8px auto; font: inherit; color: #fff; background: none; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; padding: 4px 12px; cursor: pointer; }
 @media (max-width: 700px) {
-  .ag-carousel.is-live { grid-template-columns: minmax(0, 1fr); }
-  .ag-thumbs { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; gap: 8px; align-items: center; order: 1; margin-bottom: 0; }
+  .ag-thumbs { gap: 12px; }
+  .ag-thumbs button:not(.ag-pause) { width: calc(50% - 6px); }
 }
 
 /* Featured consultant landing pages */
@@ -539,3 +549,19 @@ section[id] { scroll-margin-top: 80px; }
 .cl-hero h1 { max-width: 18ch; }
 .sb-hero.cl-hero .lead { max-width: 52ch; }
 .cl-logo .cl-site { margin-left: .75rem; padding-left: 1rem; border-left: 1px solid var(--line); font-size: .95rem; font-weight: 400; }
+
+/* Solutions page: Featured and one button per market, search behind an icon, one carousel for each view */
+.sol-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 1.8rem; }
+.sol-bar button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: .95rem; cursor: pointer; }
+.sol-bar button:hover { border-color: var(--ink); }
+.sol-bar button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.sol-bar button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sol-bar .sol-toggle { width: 44px; padding: 0; display: grid; place-items: center; border-color: var(--ink); }
+.sol-bar .sol-toggle[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.sol-filters[hidden], #sol-feat[hidden], #sol-results[hidden], .sol-list[hidden] { display: none; }
+.sol-filters { margin-bottom: 2rem; }
+.ag-apps-cta { margin: 2rem 0 0; text-align: left; }
+.ag-apps-cta .btn { padding: 28px 56px; font-size: 1rem; }
+@media (max-width: 640px) { .ag-apps-cta .btn { display: block; padding: 22px 20px; } }
+
+.cmp-note { margin: 14px 0 0; font-size: .85rem; color: var(--muted); }

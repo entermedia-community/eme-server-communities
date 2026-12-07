@@ -10,7 +10,7 @@ Keep copy in plain English, spell the brand eME, license is LGPL. Never put a ba
 import html, json, os, re
 
 SITE = 'https://eme.world/'
-CSSV = '44'  # must match the extracss ?v= in theme/layouts/sitepage.html (cache busting)
+CSSV = '48'  # must match the extracss ?v= in theme/layouts/sitepage.html (cache busting)
 E = html.escape
 
 MEETING = 'href="#open-schedule-meeting" data-url="./meetingschedule/meeting-form.html" data-updateurl="true" rel="nofollow"'
@@ -296,7 +296,7 @@ PAGES = [
     related=['fix-broken-automations', 'clinic-front-desk', 'fix-white-label-mobile-app']),
 
   dict(kind='problem', slug='white-label-mobile-app', order=12,
-    title='A branded app for every client', h1='Your own branded app for every client, built by chatting',
+    title='A branded app for every client', h1='Your own branded app for every client',
     market='All markets', roles=['AI consultants', 'Automation agencies'],
     tags=['Mobile app', 'White label', 'No code', 'Flutter'],
     summary='Give each client their own branded app for web and phones, with custom work at $1,500 a sprint.',
@@ -375,7 +375,7 @@ def try_section(p):
         </div>
         <div class="ag-bot-slot" data-bot-slot>
           <div class="ag-bot-head"><b aria-hidden="true">eCB<img src="./theme/images/echristopher.jpg" alt="" onerror="this.remove()"></b><div><strong>eChristopher B.</strong></div></div>
-          <div class="ag-bot-body"><p>Hi, I'm eChristopher, Christopher B.'s Electronic Me. Ask me how {E(p["title"])} would work for one of your clients.</p></div>
+          <div class="ag-bot-body"><p>Hi, I'm eChristopher, Christopher B.'s Electronic Me. Ask me how this would work for one of your clients.</p></div>
           <a class="btn ag-bot-open" href="/site/app" data-chat-open>Start a chat</a>
         </div>
       </div>
@@ -425,7 +425,7 @@ def recipe_section(p):
     <div class="wrap">
       <span class="eyebrow">The recipe</span>
       <h2 id="recipe-h">What goes into {E(p["title"])}</h2>
-      <p class="lead narrow">Every eME solution is a recipe: a set of integrations, skills and plugins configured to work together. Vibe code it with the prompt below, then keep changing it by chatting.</p>
+      <p class="lead narrow">Every eME solution is a recipe: a set of integrations, skills and plugins configured to work together. Build it with the prompt below, then keep changing it by chatting.</p>
       <div class="sol-recipe">
         {col('Integrations', r['integrations'])}
         {col('Skills', r['skills'])}
@@ -567,7 +567,7 @@ def page(p):
   <section class="band dark sb-cta" aria-labelledby="go-h">
     <div class="wrap">
       <h2 id="go-h">Launch this for your first client</h2>
-      <p class="lead">Built by chatting. Web and mobile. Our engineers have your back.</p>
+      <p class="lead">Enterprise best practices, on web and mobile. Our engineers have your back.</p>
       <div class="sb-actions">
         <a class="btn" href="/site/app" data-chat-open data-prompt="{E(p["prompts"][0])}">Talk to eME</a>
         <a class="btn ghost meeting-link" {MEETING}>Request a meeting</a>
@@ -606,37 +606,91 @@ LIGHTBOX = '''<dialog class="pro-lightbox" aria-label="Larger view">
 </script>'''
 
 INDEX_JS = r'''<script>
-  /* Search and filter the solutions. State is kept in the URL (?q=&market=) so a filtered list can be shared. */
+  /* Featured, one market, or a search: each shows its apps in the same carousel.
+     State is kept in the URL (?market= or ?q=) so a view can be shared. */
   (function () {
     var list = document.getElementById('sol-list'); if (!list) return;
     var items = Array.prototype.slice.call(list.children);
-    var q = document.getElementById('sol-q'),
-        tags = document.querySelectorAll('#sol-tags button'), count = document.getElementById('sol-count'),
-        empty = document.getElementById('sol-empty'), clear = document.getElementById('sol-clear');
-    var on = {};
+    var q = document.getElementById('sol-q'), tags = document.querySelectorAll('.sol-bar [data-tag]'),
+        count = document.getElementById('sol-count'), empty = document.getElementById('sol-empty'),
+        panel = document.getElementById('sol-panel'), toggle = document.getElementById('sol-toggle'),
+        featured = document.getElementById('sol-featured'), feat = document.getElementById('sol-feat'),
+        results = document.getElementById('sol-results'), view = document.getElementById('sol-view');
+    var market = '', stop = null, drawn = '';
     var p = new URLSearchParams(location.search);
+    var wanted = (p.get('market') || '').split(',')[0];
+    tags.forEach(function (b) { if (b.dataset.tag === wanted) market = wanted; });
     q.value = p.get('q') || '';
-    (p.get('market') || '').split(',').filter(Boolean).forEach(function (t) { on[t] = true; });
+    if (q.value) { market = ''; panel.hidden = false; }
+    list.hidden = true;
+
+    function el(tag, text) { var n = document.createElement(tag); if (text) n.textContent = text; return n; }
+
+    function slide(li) {
+      var out = el('li'), a = el('a'), from = li.querySelector('img'), img = el('img'), text = el('span'), more = el('a', 'See how it works');
+      var name = li.querySelector('strong').textContent, href = li.querySelector('a').getAttribute('href');
+      a.href = more.href = href;
+      a.setAttribute('aria-label', 'Open ' + name);
+      img.setAttribute('data-thumb', from.getAttribute('src'));
+      img.src = from.getAttribute('src');
+      img.alt = from.alt;
+      img.width = 640; img.height = 400;
+      img.style.setProperty('--r', '1.6');
+      a.appendChild(img);
+      text.textContent = li.querySelector('a > span:last-child').textContent + ' ';
+      text.appendChild(more);
+      out.appendChild(el('strong', name));
+      out.appendChild(a);
+      out.appendChild(text);
+      return out;
+    }
+
+    function draw(matches) {
+      var key = matches.map(function (li) { return li.dataset.order; }).join();
+      if (key === drawn) return;
+      drawn = key;
+      if (stop) stop();
+      view.textContent = '';
+      if (!matches.length) return;
+      var root = el('div'), slides = el('ul');
+      root.className = 'ag-carousel';
+      slides.className = 'ag-slides';
+      matches.forEach(function (li) { slides.appendChild(slide(li)); });
+      root.appendChild(slides);
+      view.appendChild(root);
+      if (window.emeCarousel) stop = window.emeCarousel(root);
+    }
+
     function apply() {
-      var text = q.value.trim().toLowerCase(), want = Object.keys(on);
-      tags.forEach(function (b) { b.setAttribute('aria-pressed', on[b.dataset.tag] ? 'true' : 'false'); });
-      var shown = 0;
-      items.forEach(function (li) {
-        var t = li.dataset.tags.split('|');
-        var ok = (!text || li.dataset.search.indexOf(text) >= 0) &&
-                 (!want.length || want.some(function (w) { return t.indexOf(w) >= 0; }));
-        li.hidden = !ok; if (ok) shown++;
+      var text = q.value.trim().toLowerCase();
+      var isFeatured = !market && !text;
+      feat.hidden = !isFeatured; results.hidden = isFeatured;
+      featured.setAttribute('aria-pressed', isFeatured ? 'true' : 'false');
+      tags.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tag === market ? 'true' : 'false'); });
+      toggle.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+      var matches = isFeatured ? [] : items.filter(function (li) {
+        return text ? li.dataset.search.indexOf(text) >= 0 : li.dataset.tags.split('|').indexOf(market) >= 0;
       });
-      count.textContent = shown + (shown === 1 ? ' result' : ' results');
-      empty.hidden = shown > 0;
+      draw(matches);
+      count.textContent = text ? matches.length + (matches.length === 1 ? ' result' : ' results') : '';
+      empty.hidden = isFeatured || matches.length > 0;
       var s = new URLSearchParams();
       if (text) s.set('q', q.value.trim());
-      if (want.length) s.set('market', want.join(','));
+      else if (market) s.set('market', market);
       history.replaceState(null, '', location.pathname + (s.toString() ? '?' + s : ''));
     }
-    q.addEventListener('input', apply);
-    tags.forEach(function (b) { b.addEventListener('click', function () { var t = b.dataset.tag; if (on[t]) delete on[t]; else on[t] = true; apply(); }); });
-    clear.addEventListener('click', function () { q.value = ''; on = {}; apply(); });
+
+    function pick(name) { market = name; q.value = ''; panel.hidden = true; apply(); }
+
+    q.addEventListener('input', function () { market = ''; apply(); });
+    tags.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.tag); }); });
+    featured.addEventListener('click', function () { pick(''); });
+    toggle.addEventListener('click', function () {
+      panel.hidden = !panel.hidden;
+      if (panel.hidden) q.value = '';
+      apply();
+      if (!panel.hidden) q.focus();
+    });
     apply();
   })();
 </script>'''
@@ -648,18 +702,35 @@ COMING = ['Property management', 'Home services', 'Construction site reports', '
           'Sales coaching and pipeline', 'Customer success']
 
 
+# the five market buttons on the solutions page, in display order; anything not listed is an Agency win
+GROUPS = {
+    'Sales and retail': ['SalesBot', 'Product Sales Dashboard'],
+    'Field and logistics': ['Field Operations Dashboard', 'Dispatch and Proof of Delivery', 'Ride Share Operations'],
+    'Clinics and support': ['Front Desk Assistant', 'Help Desk Tickets'],
+    'Finance and media': ['Finance Manager', 'Knowledge and Media Database'],
+    'Agency win': [],
+}
+
+
+def group(p):
+    if p['kind'] != 'template':
+        return 'Agency win'
+    found = [g for g, titles in GROUPS.items() if p['title'] in titles]
+    assert found, 'add %s to GROUPS' % p['title']
+    return found[0]
+
+
 def index():
     markets = sorted({p['market'] for p in PAGES})
-    mk = lambda p: p.get('categories') or ([p['market']] if p['kind'] == 'template' else ['Agency win'])
-    alltags = sorted({m for p in PAGES for m in mk(p)})
+    mk = lambda p: [group(p)]
+    alltags = list(GROUPS)
     items = ''
     for p in sorted(PAGES, key=lambda x: x['order']):
         rec = p.get('recipe', {})
-        search = ' '.join([p['title'], p['summary'], p['market'], ' '.join(p['tags']), ' '.join(p['roles'])] + [i for v in rec.values() for i in v]).lower()
+        search = ' '.join([p['title'], p['summary'], p['market'], group(p), ' '.join(p['tags']), ' '.join(p['roles'])] + [i for v in rec.values() for i in v]).lower()
         attrs = (f' data-kind="{p["kind"]}" data-market="{E(p["market"])}" data-tags="{E("|".join(mk(p)))}"'
                  f' data-title="{E(p["title"])}" data-order="{p["order"]}" data-search="{E(search)}"')
-        tag = p['market'] if p['kind'] == 'template' else 'Agency win'
-        cats = ''.join(f'<em>{E(c)}</em>' for c in (p.get('categories') or [tag]))  # top right category tags; set categories=[...] for more than one
+        cats = f'<em>{E(group(p))}</em>'
         d = p.get('thumb') or p['dash']; shot = f'./overview/solutions/{d}?v=2' if not d.startswith('..') else f'./overview/{d[3:]}?v=4'
         items += (f'<li{attrs}><a href="./{p["file"]}"><span class="sol-head"><strong>{E(p["title"])}</strong><span class="sol-cats">{cats}</span></span>'
                   f'<img class="sol-thumb" src="{shot}" width="640" height="400" loading="lazy" alt="{E(p["title"])} screen, sample data">'
@@ -669,6 +740,8 @@ def index():
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "eME solutions",
           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + p['file'], "name": p['title']}
                               for i, p in enumerate(sorted(PAGES, key=lambda x: x['order']))]}
+    # slides for the Featured view
+    carousel = open(os.path.join(os.path.dirname(__file__), 'featured-carousel.html')).read().rstrip('\n')
     body = f'''<script type="application/ld+json">
 {json.dumps(ld, indent=1)}
 </script>
@@ -679,8 +752,13 @@ def index():
     <div class="wrap">
       <div>
         <span class="eyebrow">Solutions</span>
-        <h1 id="idx-title">Solution recipes you can vibe code for your clients</h1>
-        <p class="lead">Each solution is a recipe: a specific set of integrations, skills and plugins that work together, with a web and mobile app, a dashboard and Electronic Me assistants for the staff. Every recipe comes with a prompt that builds it in eME. Agency win pages show what eME adds to your business. Search, or filter by market.</p>
+        <h1 id="idx-title">eME apps</h1>
+        <p class="lead">Solutions built with eME, and more you can build.</p>
+        <div class="sol-bar">
+          <button type="button" id="sol-featured" aria-pressed="true">Featured</button>
+          {tbtns}
+          <button type="button" class="sol-toggle" id="sol-toggle" aria-label="Search solutions" aria-expanded="false" aria-controls="sol-panel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+        </div>
       </div>
     </div>
   </section>
@@ -688,14 +766,19 @@ def index():
   <section class="band sol-index" id="all" aria-labelledby="idx-h">
     <div class="wrap">
       <h2 id="idx-h" class="visually-hidden">All solutions</h2>
-      <form class="sol-filters" role="search" onsubmit="return false">
+      <form class="sol-filters" id="sol-panel" role="search" onsubmit="return false" hidden>
         <label class="sol-search">Search<input type="search" id="sol-q" placeholder="Try clinic, photos or security" autocomplete="off"></label>
-        <div class="sol-tagrow"><span id="sol-tags-l">Markets</span><div id="sol-tags" role="group" aria-labelledby="sol-tags-l">{tbtns}</div></div>
-        <p class="sol-status"><span id="sol-count" aria-live="polite"></span> <button type="button" id="sol-clear">Clear filters</button></p>
+        <p class="sol-status"><span id="sol-count" aria-live="polite"></span></p>
       </form>
-      <ul class="ag-apps sol-list" id="sol-list">
+      <div id="sol-feat">
+{carousel}
+      </div>
+      <div id="sol-results">
+        <div id="sol-view"></div>
+        <ul class="ag-apps sol-list" id="sol-list">
         {items}</ul>
-      <p class="sol-empty" id="sol-empty" hidden>Nothing matches yet. <button type="button" data-chat-open data-prompt="I am looking for a solution for my client">Ask eME</button> and we can build it.</p>
+        <p class="sol-empty" id="sol-empty" hidden>Nothing matches yet. <button type="button" data-chat-open data-prompt="I am looking for a solution for my client">Ask eME</button> and we can build it.</p>
+      </div>
 
       <h3 class="pro-stack">Coming next</h3>
       <ul class="sol-coming">{coming}</ul>
@@ -704,6 +787,7 @@ def index():
   </section>
 
 </main>
+<script src="./theme/javascript/featured.js?v=5"></script>
 {INDEX_JS}
 '''
     open('ai-solutions-for-agencies.html', 'w').write(body)

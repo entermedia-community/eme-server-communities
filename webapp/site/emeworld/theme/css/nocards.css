@@ -1,3 +1,9 @@
+/* FAQs: short question and answer grid */
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin: 2rem 0 0; }
+.glance div { padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.glance dt { font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.glance dd { margin: 0; color: var(--body); }
+
 /* House rule: no cards. Content sits open on the page; graphics are SVG.
    Selectors start with "main" so they win over page stylesheets loaded later. */
 main .card,
@@ -28,7 +34,18 @@ main .cost-bars .tier { position: relative; padding: 0 0 0 30px; }
 main .cost-bars .tier.pick { outline: 0; padding: 0 0 0 30px; border-radius: 0; }
 main .cost-bars .tier::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: linear-gradient(to top, var(--ink) var(--cost, 0%), rgba(10,26,51,.13) var(--cost, 0%)); }
 main .cost-bars .tier:nth-child(1) { --cost: 100%; }
-main .cost-bars .tier:nth-child(2) { --cost: 10%; }
+main .cost-bars .tier:nth-child(2) { --cost: 50%; }
+main .cost-bars .tier:nth-child(3) { --cost: 10%; }
 main .cost-bars .tier .amt + ul { margin-top: 1.2em; }
 /* dark sections have their own, more specific card rules */
 main .dark .card, main .dark .features li, main .dark .ag-agencies li { background: transparent; border: 0; border-radius: 0; border-top: 1px solid rgba(255,255,255,.16); }
+
+/* side menu: one item per home page section, so keep it compact */
+.side-nav { min-height: 0; overflow-y: auto; gap: 8px; }
+.side-nav .group + .group { padding-top: 8px; }
+.side-nav a { letter-spacing: .12em; padding-top: 2px; padding-bottom: 2px; }
+@media (min-width: 901px) and (max-height: 760px) {
+  .side { gap: 10px; padding-top: 14px; }
+  .side-nav a { padding-top: 1px; padding-bottom: 1px; font-size: .7rem; }
+  .side-nav .ico { width: 25px; height: 25px; }
+}
