@@ -29,14 +29,38 @@ main .dark .ag-agencies li, main .dark .features li, main .dark .card { border-t
 main .ag-apps a:hover strong, main .ag-apps a:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
 /* the owner asked for a line around the first pricing column */
 main .tier.pick { padding-left: 16px; padding-right: 16px; border-radius: var(--radius); }
-/* home pricing: a vertical bar beside each tier shows its cost against the $1,500 sprint */
-main .cost-bars .tier { position: relative; padding: 0 0 0 30px; }
-main .cost-bars .tier.pick { outline: 0; padding: 0 0 0 30px; border-radius: 0; }
-main .cost-bars .tier::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: linear-gradient(to top, var(--ink) var(--cost, 0%), rgba(10,26,51,.13) var(--cost, 0%)); }
-main .cost-bars .tier:nth-child(1) { --cost: 100%; }
-main .cost-bars .tier:nth-child(2) { --cost: 50%; }
-main .cost-bars .tier:nth-child(3) { --cost: 10%; }
-main .cost-bars .tier .amt + ul { margin-top: 1.2em; }
+/* home pricing: green backgrounds, darker for the more complete tier */
+main .shades .tier, main .shades .tier.pick { outline: 0; padding: 24px 22px; border-radius: var(--radius); background: var(--shade); }
+main .shades .tier:nth-child(1) { --shade: #bfe2c8; }
+main .shades .tier:nth-child(2) { --shade: #d5edda; }
+main .shades .tier:nth-child(3) { --shade: #eaf6ec; }
+main .shades .tier .by, main .shades .tier .amt small { color: var(--body); }
+main .shades .tier .amt + ul { margin-top: 1.2em; }
+/* eME column in the agency platform table */
+main #platform .compare .hl { background: #d5edda; }
+/* partner regions and specialties */
+main .ag-featured .ag-facts { display: block; margin-top: 14px; color: var(--on-dark-muted); font-size: .95rem; }
+main .ag-featured .ag-facts b { display: block; font-weight: 500; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+/* partner network button: dark fill, thin light edge so it shows on the navy band */
+main #agencies .partner-cta { margin: 1.6rem 0 2rem; }
+main #agencies .partner-cta .btn { background: #050d1d; color: #fff !important; border: 1px solid rgba(255,255,255,.35); }
+main #agencies .partner-cta .btn:hover, main #agencies .partner-cta .btn:focus-visible { background: #000; }
+/* platform table scores */
+main #platform .cmp-score { display: block; margin-top: 12px; font-size: 1.25rem; color: var(--ink); }
+main #platform .cmp-score + .cmp-bar { margin-top: 6px; }
+/* scores and bars sit on one line along the bottom of each row */
+main #platform .compare tbody td { position: relative; padding-bottom: 72px; }
+main #platform .compare td .cmp-score, main #platform .compare td .cmp-bar { position: absolute; left: 18px; right: 18px; margin: 0; }
+main #platform .compare td .cmp-score { bottom: 32px; line-height: 1.4; text-align: right; }
+main #platform .compare td .cmp-bar { bottom: 16px; }
+/* Claude column and totals */
+main #platform .compare tr > :nth-child(3) { background: #efe3d3; }
+main #platform .compare tfoot th, main #platform .compare tfoot td { padding: 18px; font-size: 1.5rem; font-weight: 500; color: var(--ink); text-align: right; border-bottom: 1px solid var(--ink); }
+main #platform .compare tfoot th { text-align: left; font-size: 1.15rem; }
+/* the Values column is bold (owner request) */
+main #platform .compare tr > th:first-child { font-weight: 700; color: var(--ink); }
+/* ownership statement under the home headline */
+main .hero-own { font-size: 1.45rem; line-height: 1.4; color: var(--ink); margin: 0 0 1rem; }
 /* dark sections have their own, more specific card rules */
 main .dark .card, main .dark .features li, main .dark .ag-agencies li { background: transparent; border: 0; border-radius: 0; border-top: 1px solid rgba(255,255,255,.16); }
 

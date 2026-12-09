@@ -1,4 +1,4 @@
-"""Landing pages for the Featured AI Consultants. Run from webapp/site/emeworld.
+"""Landing pages for the EME Certified Partners. Run from webapp/site/emeworld.
 URLs name the specialty, not the company. Facts come from each company's own website.
 sales = the sales person's eName; leave None until the owner gives it (never invent one)."""
 import html

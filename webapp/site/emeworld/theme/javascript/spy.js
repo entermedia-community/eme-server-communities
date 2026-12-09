@@ -2,7 +2,7 @@
 (function () {
   if (!document.querySelector('.side-nav a[data-spy="home"].on')) return;
   // section id -> data-spy of its menu item. Add a menu item in sitepage.html for each new home section.
-  var MAP = { top: 'home', why: 'why', compare: 'compare', try: 'try', pricing: 'pricing', agencies: 'agencies', faq: 'faq', contact: 'contact' };
+  var MAP = { top: 'home', platform: 'platform', try: 'try', pricing: 'pricing', agencies: 'agencies', faq: 'faq', contact: 'contact' };
   var links = document.querySelectorAll('.side-nav a[data-spy]');
   var sections = document.querySelectorAll('main section[id]');
   var current, waiting;
