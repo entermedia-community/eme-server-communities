@@ -62,8 +62,8 @@ else
   if [[ "$OPENCODE_ENABLED" = "true" ]]; then
     sleep 2
     echo "*** Starting OPENCODE"
-    #Run inside docker /home/entermedia/eme-server/bin/opencodeworkspaces.sh with entermedia user
-    sudo docker exec -u entermedia $INSTANCE /home/entermedia/eme-server/bin/opencodeworkspaces.sh start
+    #Run inside docker /home/entermedia/eme-server/bin/opencodedefault.sh with entermedia user
+    sudo docker exec -u entermedia $INSTANCE /home/entermedia/eme-server/bin/opencodedefault.sh start
     echo ""
   fi
 
