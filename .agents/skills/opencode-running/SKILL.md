@@ -9,6 +9,9 @@ How a chat request becomes an OpenCode session, how its progress is shown, and h
 answer gets back to OpenCode. For the OpenCode HTTP API and event stream itself, see
 `opencode-v2-api`.
 
+This is the **agent-job** path (status card, polling every 2 s). Employee Chat uses a different, event-driven
+path that streams one growing chat message; see `opencode-employee-chat`.
+
 ## The chain
 
 | Step (in `eme_server_custom_skills`) | Skill | Job |
@@ -27,6 +30,15 @@ runner, so the status skill finds no session and falls back to following the age
 Code: `plugins/finder/code/org/entermediadb/ai/skills/OpenCode*Skill.java`. Session state:
 `org.entermediadb.mcp.client.SessionStatus`, held by `OpenCodeClient` keyed by the **runner step's
 id** (`client.loadStatus(stepid)`).
+
+## Scheduled OpenCode jobs
+
+Jobs using `openCodeOrchestrator` wait for the OpenCode execution event before completing the
+job. Questions and permissions keep the job running until answered; execution failures set it to
+error. The repeat scheduler skips running, queued, and other non-terminal jobs.
+
+Session tracking is in memory. After an EME server restart, a job left running is not automatically
+repeated or reattached. Check the OpenCode session before manually stopping or rerunning the job.
 
 ## OpenCodeStatusSkill loop
 

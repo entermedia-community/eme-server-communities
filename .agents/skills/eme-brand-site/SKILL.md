@@ -6,7 +6,8 @@ description: Use when building or restyling EME World web pages in webapp/site/e
 # EME website look and page conventions
 
 Reference pages: `webapp/site/emeworld/index.html`, `developers.html`. Styles: `theme/css/index2.css` (base),
-`theme/css/developers.css` (tutorial extras). Hero art: `theme/images/ink-hero.webp`. Reference mood: soft ink in water on paper,
+`theme/css/products.css` (home and solution pages),
+`theme/css/nocards.css` (loaded last, strips box styling), `it.css`, `costs.css`, `developers.css`. Hero art: `theme/images/ink-hero.webp`. Reference mood: soft ink in water on paper,
 calm, quiet, lots of space.
 
 ## Feel
@@ -24,7 +25,7 @@ no heavy black display fonts, no big shadows. Deep indigo bands are the exceptio
 | `--paper` | `#eeedeb` | page background (matches `ink-hero.webp`) |
 | `--paper-2` | `#e7e6e3` | soft bands, footer, inline code |
 | `--tint` | `#e1e6ef` | `.tint` band: paper with a hint of indigo, for a gentle section change (mission, digital brain) |
-| `--surface` | `#f7f6f4` | cards |
+| `--surface` | `#f7f6f4` | FAQ blocks, quiet surfaces |
 | `--line` | `#d3d6dc` | hairlines |
 | `--body` / `--muted` | `#2c3a55` / `#5d6a82` | body and secondary text |
 
@@ -38,14 +39,13 @@ no heavy black display fonts, no big shadows. Deep indigo bands are the exceptio
 ## Components
 
 - `.btn` solid indigo, small uppercase, 5px radius. `.btn.ghost` thin outline. On `.dark` bands they invert.
-- `.card`, `.features li` off white surface, 1px `--line`, 10px radius, no shadow.
-- Capability cards: add `<svg class="fi">` (30px, `--ink-soft`, stroke 1.5, 24 unit viewBox) as the first child of the `li`. CSS puts the icon and the `h3` on one line and the description underneath (`.features li:has(.fi)`).
-- Band colors: alternate `paper`, `.tint`, `.soft` and `.dark` so two neighbours never match. The home page order is in `eme-content-guide`.
+- No cards. Use an SVG, open rows with thin rules, or a table. FAQs are headed "FAQs" and use `<dl class="glance">`, mirrored in JSON-LD.
+- Band colors: alternate `paper`, `.tint`, `.soft` and `.dark` so two neighbours never match. The home page order is in `eme-brand-story`.
 - `.band` sections: default paper, `.soft` for a gentle change, `.dark` (deep indigo) at most for one or two sections.
 - Do not put a `.soft` band directly around a white panel (it shows as gray bars). Keep graphic panels transparent on paper.
-- `.side` fixed left menu (232px): logo, icon links, a divider, Developers, Login at the bottom. No internal scroll: `overflow: hidden`
-  plus a compact rule for windows 760px tall or less. Below 900px it becomes a 64px top bar. A small script highlights the
-  current section (`data-spy`).
+- `.side` fixed left menu: logo, one item per home section (Home, Why eME?, One System, How It's Built, Pricing, Consultants, FAQs, Contact),
+  then EME Apps and Technology Stack, then Talk to eME and Meeting Request. Below 900px it becomes a top bar. When sections change, update
+  `theme/layouts/sitepage.html` and the MAP in `theme/javascript/spy.js`. Developers, eME Pro and Architecture are in the footer.
 - Hero: paper with `ink-hero.webp` on the right (`.hero::before`), `mix-blend-mode: multiply` so the image's white merges with paper,
   a left mask fade so text stays readable. Keep text left of the swirl.
 
@@ -60,8 +60,9 @@ no heavy black display fonts, no big shadows. Deep indigo bands are the exceptio
 
 ## Page conventions (crawler friendly)
 
-- Standalone page: `<name>.xconf` with `<inner-layout />` (no site layout) and a full `<html>` document in `<name>.html`.
-- Own `<title>`, meta description, `robots`, Open Graph, and JSON-LD (Organization, WebPage, SoftwareApplication; TechArticle for tutorials).
+- Shared layout: `<name>.xconf` uses `theme/layouts/sitepage.html` with `<inner-layout />` and sets `pagetitle`, `metadescription`,
+  `keywords`, `canonical`, `navkey`, `extracss`. `<name>.html` holds the page body only. Bump the `?v=` numbers after CSS or JS changes.
+- Unique title and description in the xconf, and JSON-LD (Organization, WebPage, SoftwareApplication; TechArticle for tutorials).
 - Server rendered semantic HTML: one `h1`, ordered `h2`/`h3`, `aria-labelledby` on sections, alt text or inline SVG `title`/`desc` on every graphic.
 - No content that only exists in images. Repeat chart text as real text when the chart is a raster.
 - In pages processed by Velocity, escape shell `$` in code samples as `&#36;`, and avoid `##` and `#word` at the start of text. Use `/${applicationid}/...` for asset paths.

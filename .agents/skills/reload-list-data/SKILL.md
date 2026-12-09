@@ -1,6 +1,6 @@
 ---
 name: reload-list-data
-description: Use after editing or adding any XML/CSV file under plugins/catalog/html/data/lists/<table>/ (aiskill, automationstep, endpoint, agenttype, etc.) so the change reaches a running server. Explains restoredata (add/update only) vs deleteall + restoredata (needed when a row was removed), which tables support it, and how to verify row counts.
+description: Use after editing or adding any XML/CSV file under plugins/catalog/html/data/lists/<table>/ (aiskill, automationstep, endpoint, agenttype, etc.) so the change reaches a running server. Explains restoredata (add/update only) vs deleteall + restoredata (needed when a row was removed), which tables support it, and how to verify row counts. Also the "Reset all chat channels and related tables" subfunction: deleteall + reset fields for the channel, chatterbox and agentcontext tables, then clear the server cache — and nothing else.
 ---
 
 # Skill: reload-list-data
@@ -9,7 +9,7 @@ List tables are seeded from files in `plugins/catalog/html/data/lists/<searchtyp
 A running server does **not** re-read them on its own. After editing/checking in a list file, load it
 into the server by calling the datamanager URLs below. Do this **every time a list file changes**.
 
-Auth and cookie handling are the same as in `update-app-css` (Bearer header on the first call, then the
+Auth and cookie handling are the same as in `update-app-css` (`X-Tokentype`/`X-Token` headers on the first call, then the
 cookie jar). `<type>` = the folder name under `lists/` (e.g. `aiskill`).
 
 ## 1. Added or changed rows: restoredata
@@ -39,8 +39,8 @@ by several new ones), the old row is **not** touched: it is not updated and not 
 specific stale row through the mediadb API, then restoredata:
 
 ```bash
-A='Authorization: Bearer <admin token>'
-curl -s -H "$A" -X DELETE http://localhost:8080/site/mediadb/services/lists/data/<type>/<oldid>
+TT='X-Tokentype: signature'; A="X-Token: $(bin/refreshtoken.sh --signature)"
+curl -s -H "$TT" -H "$A" -X DELETE http://localhost:8080/site/mediadb/services/lists/data/<type>/<oldid>
 curl -s -b jar.txt -o /dev/null "$B/restoredata.html?searchtype=<type>"
 ```
 
@@ -62,9 +62,9 @@ grep -n "beanname" plugins/catalog/html/data/fields/<type>.xml
 ## Recipe (curl)
 
 ```bash
-T=$(bin/refreshtoken.sh | tail -n1)   # run from the repo root
+TT='X-Tokentype: signature'; A="X-Token: $(bin/refreshtoken.sh --signature)"   # run from the repo root
 B=http://localhost:8080/site/find/views/settings/lists/datamanager/list
-curl -s -c jar.txt -o /dev/null -H "Authorization: Bearer $T" http://localhost:8080/site/find/   # login once
+curl -s -c jar.txt -o /dev/null -H "$TT" -H "$A" http://localhost:8080/site/find/   # login once
 
 # row count for any list table
 count(){ curl -s -b jar.txt -X POST -H "Content-Type: application/json" \
@@ -83,6 +83,40 @@ Each call returns HTTP 200 (an HTML page); judge success by the row count, not t
 
 Verified 2026-09-25 on `aiskill` (17 files): count 167 -> restoredata (no delete) 167 (idempotent) ->
 deleteall 0 -> restoredata 167.
+
+## Subfunction: "Reset all chat channels and related tables"
+
+Trigger phrase: *"Reset all chat channels and related tables"* (or close wording). It wipes the three
+chat tables and re-applies their field definitions, then clears the server cache. **Do exactly these
+steps and nothing else** — no restart, no reindex, no other tables, no extra testing unless the user
+asks for it.
+
+The tables are `channel`, `chatterbox`, `agentcontext` — plain `dataSearcher` (BaseElasticSearcher)
+tables, not list tables:
+
+- `deleteall.html?searchtype=X` works on them (`BaseElasticSearcher.deleteAll(User)` removes every row).
+- `restore.html?searchtype=X` is the "Reset Fields" action (the same button in the datamanager UI):
+  `DataEditModule.restoreDefaults` → `resetMappings()` — clears the table's custom field settings and
+  re-applies the Elasticsearch mapping from the current field-definition XML.
+- **Do not use `restoredata.html` here** — for these tables `searcher.resetData()` is a no-op (only
+  list/folder searchers re-seed rows from `lists/` files), so it would silently do nothing.
+
+```bash
+TT='X-Tokentype: signature'; A="X-Token: $(bin/refreshtoken.sh --signature)"   # run from the repo root
+B=http://localhost:8080/site/find/views/settings/lists/datamanager/list
+
+for t in channel chatterbox agentcontext; do
+  curl -s -H "$TT" -H "$A" -o /dev/null "$B/deleteall.html?&searchtype=$t&origURL="   # delete all records
+  curl -s -H "$TT" -H "$A" -o /dev/null "$B/restore.html?searchtype=$t&oemaxlevel=1"  # reset fields
+done
+
+# finally clear the server cache
+curl -s -H "$TT" -H "$A" http://localhost:8080/site/find/views/settings/status/tools/clearcaches.html
+```
+
+Order matters per table: deleteall first, then restore. The cache clear goes last. Confirm each
+table is empty with the `count` helper above (expect 0) — that check is part of the reset; after it,
+stop.
 
 ## Notes
 

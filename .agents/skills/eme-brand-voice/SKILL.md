@@ -1,25 +1,38 @@
 ---
 name: eme-brand-voice
-description: Use whenever you write or rewrite copy for EME World (web pages, graphics text, proposals, documents, chat blurbs, English or Spanish). Defines the voice, the four values with their exact wording, vocabulary to use and avoid, and the hard punctuation and naming rules the user has set (no em dashes, Fundación not nonprofit, short text, bold key words).
+description: Use whenever you write or rewrite copy for EME World (web pages, graphics text, proposals, documents, chat blurbs, English or Spanish). Defines the voice, the four values with their exact wording, vocabulary to use and avoid, and the hard punctuation and naming rules the user has set (no em dashes, company not Foundation, short text, no bold inside text, gains not pain, no contrast formulas).
 ---
 
 # EME brand voice
 
 ## Voice
 
-- Calm, warm, plain. Short sentences. Speak to leaders and communities, not engineers (the Developers page is the exception).
+- Calm, warm, plain. Short sentences. Speak to business people and the consultants who serve them, not engineers (the Developers page is the exception).
 - Human first: people decide, EME helps. Say "keeps humans in control", never "automates people away".
 - Concrete over grand. Name the thing: calendars, tickets, carpool, translation, transcripts.
 - Soft, not hype. No exclamation marks, no "revolutionary", no "disrupt".
-- Lead with the most compelling points and use few words. The user's steer on the home page was "most compelling parts only, not too many words": one line per idea, detail goes in cards.
-- Decide the amount of text yourself and keep it short. Chart and card blurbs are about 3 to 5 short lines.
-- Bold only the key words in a short blurb, never whole sentences.
+- Lead with the most compelling points and use few words. The user's steer on the home page was "most compelling parts only, not too many words": one line per idea, detail goes in graphics, tables or open rows (the website has no cards).
+- Decide the amount of text yourself and keep it short. Chart blurbs are about 3 to 5 short lines.
+- **Never bold words inside body text** (paragraphs, lists, graphics text). Use plain text. Headings and labels carry the emphasis.
+
+## The name eME
+
+- **Spelling:** write **eME** in general use, the way people write email. Keep the lowercase e even at the start of a sentence or a title.
+- **Meaning:** the e stands for electronic, so eME means **electronic me**. Like email is electronic mail, an eME is the electronic version of you.
+- **The premise:** each of us will have an electronic version of ourselves. It knows our style, our schedule and our knowledge, and it works for us with us in control.
+- **Augment, not replace:** eME does not create synthetic agents. It augments the staff you have. Each person trains their own eME to be more productive and to lower their cognitive burden. Say "your team, with less on their minds", never "AI that does the job for you".
+- **One line to explain it:** "eME is short for electronic me. Like email, but for you."
+- **A person's eME is named after them:** a lowercase e, then their first name with a capital first letter, no space. Christopher's is **eChristopher**, Mike's is **eMike**, Tammy's is **eTammy**. This is the product standard. Never "EME Christopher", "e-Mike", "E Mike" or "emike". In a sentence: "eMike drafted the reply, and Mike sent it."
+- **Names built on it:** eME, My eME, your eME, eME Profile, eME Server, eME apps, eME Pro.
+- **Uppercase EME only in two places:** the logo, and the company name (EME World Inc., EME World). Everywhere else it is mixed case eME: products, features, people's eMEs, headings, nav, alt text, meta tags.
+- **Keep as is:** the domain eme.world, and code, file names, ids, env vars and URLs (`eme.sh`, `EME_USER`, `/site/emeworld/`). Do not rename them.
+- Translation keys in `_text_*.txt` files must match the `[[...]]` text in the HTML. Change both together, and leave keys used by plugin pages (for example `Powered by EME`) alone.
 
 ## Hard rules from the user
 
 1. **Never use an em dash.** Not in pages, documents, graphics or replies. Use a comma, colon or new sentence.
 2. In chart and graphic text, avoid hyphens. Keep a hyphen only when the user's own wording has one (for example "Open-source tools" in the Light on the Earth blurb).
-3. **Never write "sin fines de lucro" or "nonprofit"** for EME World Inc. Say **Fundación** (a 501(c)(3) foundation).
+3. EME World Inc. is a **company**. It is no longer a Foundation (changed 2026-11-25). Never call it a Foundation, Fundación, nonprofit or sin fines de lucro, and never say anything is "sponsored by the EME Foundation".
 4. Do not read or show the `description` field as a description; it is search text. Use `longdescription`.
 5. Do not invent customers, numbers or claims. Use the proof points in `eme-brand-story`.
 6. Say **EME Profile**, not "persona", for a person's digital twin entity.
@@ -41,23 +54,23 @@ Respect for Time, Stronger Together, Light on the Earth, Open to Everyone.
 
 | Prefer | Avoid |
 |---|---|
-| EME, My EME, your EME | "the bot", "the chatbot" |
-| digital twin, **EME Profile** (the entity name) | "clone", "avatar", "persona" |
-| AI Harness | "AI wrapper", "middleware" |
-| EME Server | "instance" in public copy |
-| open source, 100% open source | "free software" (unless quoting) |
-| Collective Intelligence | "AGI", "superintelligence" |
-| humans in control, human guided | "autonomous", "hands off" |
-| Fundación | "nonprofit", "sin fines de lucro" |
-| flat rate, full data privacy | "pay per use", "usage fees" (the Open API has no usage charge) |
+| eME, your eME, Electronic Me | "the bot", "persona", "clone" |
+| eME apps, solutions, solution recipes | "templates", "example apps", "ideas", "emify" |
+| AI chat | "vibe coded" as a selling line, "built by chatting" in headlines |
+| people stay in charge, more gets done | "replaces staff", "AI employee", "cut headcount" |
+| open source under the LGPL, yours for good | "Apache", "never locked in" |
+| your business, your team | repeating "your clients" outside reseller topics |
+| EME World Inc. | "Foundation", "Fundación", "nonprofit" |
+
+Say what the reader gains, not what they avoid. No contrast formulas ("One X, every Y", "X, not Y"). No competitor names in comparisons.
 
 ## Spanish
 
-Mirror the English meaning, same warmth. Keep product names (EME, Mi EME, AI Harness) as is. Keep "Fundación". Use the
+Mirror the English meaning, same warmth. Keep product names (eME, Mi eME) as is. Explain eME as "yo electrónico". Use the
 `cumbre-de-cocreacion-*` files as the reference for tone.
 
 ## Quick check before you finish
 
 - Search the text for the em dash character and remove it.
-- Search for "nonprofit" and "sin fines de lucro".
+- Search for "Foundation", "Fundación", "nonprofit", "sin fines de lucro" and "EnterMediaLibrary".
 - Confirm every claim appears in `eme-brand-story`.

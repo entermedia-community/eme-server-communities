@@ -8,10 +8,16 @@ description: Use whenever you create or edit an SVG/PNG graphic for the EME webs
 Reference examples (copy their structure, do not reinvent): `webapp/site/emediawebsite/images/`
 `eme-server-apps.svg` (cards), `emetree.svg` (3-column tree), `eme-pie.svg` (pie with leader lines), `eme-chat-dialog.svg` (phone UI).
 
+## Website graphics come first
+
+For `webapp/site/emeworld`, follow the site look in `eme-brand-site` (paper and indigo, Jost) and the generators listed in
+`eme-website-strategist` (`screens.py`, `thumbs.py`, `connect.py`, `dash.py`). The house style below (white background, saturated
+colors) is for standalone documents. New website assets go in `webapp/site/emeworld/overview/`.
+
 ## Scope of a diagram
 
-- Show only the essentials. For the AI Harness the diagram holds just the industry standard components (Interact, Reason, Context, Connect, Governance and Security, on the server, humans in control). The full capability list lives in cards on the page. Do not grow a diagram with every new feature.
-- Shorten labels to fit the box (for example "Vector Search", "Docker, Git, Linux") and keep the full names in the cards.
+- Show only the essentials.
+- Shorten labels to fit the box (for example "Vector Search", "Docker, Git, Linux") and keep the full names in the page text.
 - The real asset folder for the home page is `webapp/site/emeworld/overview/` (the examples below were first made in `emediawebsite/images/`).
 - Circular entity diagram: logo in a circle at the centre (paste the paths from `logo_light.svg`, scale about 0.26), boxes on one ring, spokes to the centre. Text 22.5px in 236x60 boxes needs a ring radius of 530.
 - When inlining on the page, keep the first element a full size backdrop `<rect>` (the page CSS clears it). Deleting it makes the first dark box transparent.

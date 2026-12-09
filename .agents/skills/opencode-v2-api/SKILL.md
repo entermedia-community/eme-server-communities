@@ -1,6 +1,6 @@
 ---
 name: opencode-v2-api
-description: Use when working with OpenCodeClient.java or any code that talks to a paired OpenCode v2 HTTP server (the "opencode pair" web interface), or when starting/opening the OpenCode web UI locally. Covers the full verified /api/* endpoint surface, Basic auth, request/response envelopes, the SSE event stream wire format and event-type catalog, the v1→v2 migration mapping for OpenCodeClient.java, the browser-pairing startup script bin/opencoded.sh (host/port from opencode.json, sign-in via one-time `opencode pair` links), and the live-probe recipe for re-verifying the API against a running server.
+description: Use when working with OpenCodeClient.java or any code that talks to a paired OpenCode v2 HTTP server (the "opencode pair" web interface), or when starting/opening the OpenCode web UI locally. Covers the full verified /api/* endpoint surface, Basic auth, request/response envelopes, the SSE event stream wire format and event-type catalog, the v1→v2 migration mapping for OpenCodeClient.java, the browser-pairing startup script bin/opencodeadmin.sh (host/port from opencode.json, sign-in via one-time `opencode pair` links), and the live-probe recipe for re-verifying the API against a running server.
 ---
 
 # Skill: opencode-v2-api
@@ -11,18 +11,23 @@ page documents v1 only. This skill records the v2 surface reverse-engineered fro
 bundles and confirmed by live probing (server 2.0.14, verified 2026-09-23).
 
 For how chat agent job steps run OpenCode (runner, status card, answers, approvals), see
-`opencode-running`.
+`opencode-running`. For Employee Chat (one session per chat, events streamed into one message), see
+`opencode-employee-chat`.
 
 Primary consumer: `plugins/finder/code/org/entermediadb/mcp/client/OpenCodeClient.java`
-(715 lines, still written against the v1 surface — see the migration mapping below).
+(about 1150 lines; the agent-job path is still written against the v1 surface, see the migration mapping
+below). The v2 methods used by Employee Chat are `createSession(title, folder, permissions)`, `sessionExists`,
+`sendPrompt` (returns null or the rejection reason), `openEventQueue` / `closeEventQueue` (a per-session
+`BlockingQueue` fed from the SSE thread, filtered by `data.sessionID`, or `data.form.sessionID` for
+`form.created`) and `replyToPermission`.
 
-## Starting the web interface (`bin/opencoded.sh`)
+## Starting the web interface (`bin/opencodeadmin.sh`)
 
-The repo ships `bin/opencoded.sh` for bringing up this server locally:
+The repo ships `bin/opencodeadmin.sh` for bringing up this server locally:
 
 - Starts the OpenCode **background service** (`opencode service set/start`, not standalone
   `opencode serve`). Hostname and port come from the `"server"` block in the repo-root
-  `opencode.json` — the script reads them (jq, python3 fallback) and applies them with
+  `opencodeglobal.json` (linked as the global `~/.config/opencode/opencode.jsonc`; named so it is not also loaded as a project config inside the repo) — the script reads them (jq, python3 fallback) and applies them with
   `opencode service set`. The v2 binary itself ignores that deprecated key; the service only
   ever reads `~/.config/opencode/service.json`.
 - **No fixed password**: the script never touches the service password. Sign-in happens in the
@@ -139,7 +144,7 @@ any path) but is not a real sub-path deployment — navigation rewrites the URL 
 | Method | Path | Body / query | Success | Notes |
 | ------ | ---- | ------------ | ------- | ----- |
 | GET | `/api/session` | query: `limit, order, search, parentID, directory, project, subpath, cursor` | 200 | `{"data":[session,...]}`. Session object: `{id, projectID, agent, model:{id,providerID,variant?}, cost, tokens:{input,output,reasoning,cache:{read,write}}, outcome, time:{created,updated,idle?,viewed?}, title, location:{directory}}`. |
-| POST | `/api/session` | body: `{id?, title?, agent?, model?, location?, metadata?, permissions?}` | 200 | Returns `{"data":{session}}`. Live-verified with `{title, agent:"build", location:{directory}}`. |
+| POST | `/api/session` | body: `{id?, title?, agent?, model?, location?, metadata?, permissions?}` | 200 | Returns `{"data":{session}}`. Live-verified with `{title, agent:"build", location:{directory}}`. `permissions` is a **list** of `{action, resource, effect}` (see Permission rules below). |
 | GET | `/api/session/{sessionID}` | — | 200 | `{"data":{session}}`. |
 | DELETE | `/api/session/{sessionID}` | — | 204 | empty. |
 
@@ -309,7 +314,7 @@ v1 used.
 ## Live probe recipe
 
 ```bash
-PORT=49374   # bin/opencoded.sh default; verify with `opencode service get port`
+PORT=49374   # bin/opencodeadmin.sh default; verify with `opencode service get port`
 PW=$(opencode service get password)   # or read serverapikey from the aiserver table
 AUTH=$(printf 'opencode:%s' "$PW" | base64 -w0)
 B="http://127.0.0.1:$PORT"
@@ -350,6 +355,45 @@ curl -s -X POST -H "Authorization: Basic $AUTH" "$B/api/experimental/session/$SI
 curl -s -i -X POST -H "Authorization: Basic $AUTH" -H 'Content-Type: application/json' \
   -d '{"decision":"once"}' $B/api/session/$SID/permission/<requestID>/reply
 ```
+
+## Permission rules (verified live, OpenCode 2.2.5)
+
+`permissions` on `POST /api/session` is a list `[{"action":"shell","resource":"*","effect":"deny"}, ...]`,
+stored on the session and echoed back. An object map or `{permission, decision}` keys are rejected with a 400
+naming the missing key. `GET /api/agent` lists the vocabulary: actions `*`, `shell`, `edit`, `read`, `glob`,
+`grep`, `webfetch`, `websearch`, `external_directory`, `browser`, `skill`, `subagent`, `question`; effects
+`allow`, `ask`, `deny`. **Later rules override earlier ones**, so allow `*` first, then deny the exceptions.
+The shell action is `shell`, not `bash` (`bash` is silently ignored). A denied action surfaces as
+`session.tool.failed` (`permission.rejected: Permission denied: external_directory`), not `permission.asked`.
+
+## Config, skills and MCP are per session folder (verified live, 2.2.5)
+
+- `GET /api/skill?location[directory]=<dir>`, `/api/config?...` and `/api/mcp?...` answer for that folder (the query key is
+  `location[directory]`; the first call after a restart can come back empty while it scans, ask again). OpenCode loads `.agents`,
+  `.claude`, `.opencode`, `opencode.json` from **every ancestor** of the folder and `AGENTS.md` up to the home folder, and a git
+  repository around the folder becomes the project, so `external_directory` is then judged against the repo. Keep session folders
+  outside any repo/project (see `opencode-employee-chat`).
+- A user config at an ancestor (`<user>/opencode.json`, `<user>/.agents/skills`) applies to new sessions without a restart.
+- `skills.paths` entries: absolute, `~/...` and `{env:NAME}` work; a relative `./x` does not resolve against the config file.
+- `opencode service set env NAME VALUE` (read with `service get env NAME`) gives the background service an environment variable;
+  `service set password X` fixes the password; one service per OS user (state in `~/.local/state/opencode/service.json`). Use a
+  scratch `HOME` to run a throwaway service on another port.
+- Session `permissions` with action `skill` and the skill id as resource hide skills from the model (`skill * deny`, then `skill <id>
+  allow`); `subagent` is also an action.
+- Every MCP `tools/call` carries `params._meta["ai.opencode/sessionID"]`, set by OpenCode, so an MCP server can tell which session (and
+  so which user) is calling.
+
+## Text events
+
+`session.text.delta` is `data:{sessionID, assistantMessageID, ordinal, delta}`; `session.text.ended` carries the
+whole part in `data.text`, so use it to correct anything a delta missed. Delta events have no `durable` field;
+`text.ended` / `step.*` / `execution.*` do (`durable.seq`), so dedupe on those only. A local model may send the
+whole answer as one delta after the reasoning.
+
+## Project ids
+
+A plain (non-git) directory gets its own hashed `projectID`. `git init` with no commit gives `global`; a repo
+with a commit gives the root-commit hash. `GET /api/session?directory=<dir>` lists a folder's sessions.
 
 ## Gotchas
 
