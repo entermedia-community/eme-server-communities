@@ -10,7 +10,7 @@ Key facts:
 
 ## Pages
 
-- [Home](https://eme.world/): A digital assistant personalized to the way businesses work. Enterprise quality, maintainable apps. Pricing: Open Source Community $0 (self hosted), eME Hosting Only $149 per month, available to anyone (a private server), Custom Solution Sprint $1,500 per sprint, available only through qualified agencies (versus $30,000 or more for a typical custom mobile app), which agencies can mark up in their own proposals. Agencies building on eME include GenAI Labs, Level Up and TrazerEdge.
+- [Home](https://eme.world/): A digital assistant personalized to the way businesses work. Enterprise quality, maintainable apps. Pricing: Open Source Community $0 (self hosted), eME Hosting Only $149 per month, available to anyone (a private server), Let us build it for you $1,500 per sprint, available only through qualified agencies (versus $30,000 or more for a typical custom mobile app), which agencies can mark up in their own proposals. Agencies building on eME include GenAI Labs, Level Up and TrazerEdge.
 - [Solutions](https://eme.world/ai-solutions-for-agencies.html): Searchable index of eME solution recipes by market and technology, and pages on common agency problems. Each solution is a recipe of integrations, skills and plugins, with a prompt that vibe codes it in eME.
 - [Field Operations Dashboard](https://eme.world/vibe-coded/field-service.html): Solution recipe for field service companies. Technician jobs, photo check in, live crew schedule.
 - [Front Desk Assistant](https://eme.world/vibe-coded/clinic-front-desk.html): Solution recipe for clinics. Reminders, check in, fewer no shows.

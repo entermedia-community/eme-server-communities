@@ -48,19 +48,44 @@ main #agencies .partner-cta .btn:hover, main #agencies .partner-cta .btn:focus-v
 /* platform table scores */
 main #platform .cmp-score { display: block; margin-top: 12px; font-size: 1.25rem; color: var(--ink); }
 main #platform .cmp-score + .cmp-bar { margin-top: 6px; }
-/* scores and bars sit on one line along the bottom of each row */
-main #platform .compare tbody td { position: relative; padding-bottom: 72px; }
+/* scores and bars sit on a bar along the bottom of each row */
+main #platform .compare tbody td { position: relative; padding-bottom: 48px; }
 main #platform .compare td .cmp-score, main #platform .compare td .cmp-bar { position: absolute; left: 18px; right: 18px; margin: 0; }
 main #platform .compare td .cmp-score { bottom: 32px; line-height: 1.4; text-align: right; }
 main #platform .compare td .cmp-bar { bottom: 16px; }
-/* Claude column and totals */
-main #platform .compare tr > :nth-child(3) { background: #efe3d3; }
+/* totals */
 main #platform .compare tfoot th, main #platform .compare tfoot td { padding: 18px; font-size: 1.5rem; font-weight: 500; color: var(--ink); text-align: right; border-bottom: 1px solid var(--ink); }
 main #platform .compare tfoot th { text-align: left; font-size: 1.15rem; }
+/* totals: percent with a bar under it, in the flow of the cell */
+main #platform .compare tfoot td .cmp-score, main #platform .compare tfoot td .cmp-bar { position: static; display: block; }
+main #platform .compare tfoot td .cmp-score { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+main #platform .compare tfoot td .cmp-bar { margin-top: 10px; }
 /* the Values column is bold (owner request) */
 main #platform .compare tr > th:first-child { font-weight: 700; color: var(--ink); }
 /* ownership statement under the home headline */
 main .hero-own { font-size: 1.45rem; line-height: 1.4; color: var(--ink); margin: 0 0 1rem; }
+/* phones: the header shows the logo and one compact button (the floating chat button already covers Talk to eME) */
+@media (max-width: 900px) {
+  .side-foot { display: flex; align-items: center; }
+  .side-foot .btn:not(.ghost) { display: none; }
+  .side-foot .btn.ghost { padding: 9px 14px; font-size: .68rem; letter-spacing: .12em; white-space: nowrap; }
+}
+/* phones: stack the platform table, one option under another */
+@media (max-width: 760px) {
+  main #platform .compare, main #platform .compare tbody, main #platform .compare tfoot, main #platform .compare tr, main #platform .compare th, main #platform .compare td { display: block; width: auto; }
+  main #platform .compare { min-width: 0; }
+  main #platform .compare thead { display: none; }
+  main #platform .compare tr { border-top: 1px solid var(--line); padding: 14px 0 0; }
+  main #platform .compare tbody th, main #platform .compare tfoot th { padding: 0 0 10px; border: 0; white-space: normal; }
+  main #platform .compare tbody td { padding: 12px 16px 46px; border: 0; margin-bottom: 4px; }
+  main #platform .compare td::before { content: attr(data-label); display: block; margin-bottom: 4px; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  main #platform .compare td .cmp-score, main #platform .compare td .cmp-bar { left: 16px; right: 16px; }
+  main #platform .compare tfoot td { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 16px; border: 0; margin-bottom: 4px; }
+  main #platform .compare tfoot td { flex-wrap: wrap; }
+  main #platform .compare tfoot td .cmp-bar { flex: 0 0 100%; }
+  main #platform .compare tfoot td::before { margin: 0; }
+  main #platform .compare tfoot th { padding-top: 6px; }
+}
 /* dark sections have their own, more specific card rules */
 main .dark .card, main .dark .features li, main .dark .ag-agencies li { background: transparent; border: 0; border-radius: 0; border-top: 1px solid rgba(255,255,255,.16); }
 
@@ -73,3 +98,7 @@ main .dark .card, main .dark .features li, main .dark .ag-agencies li { backgrou
   .side-nav a { padding-top: 1px; padding-bottom: 1px; font-size: .7rem; }
   .side-nav .ico { width: 25px; height: 25px; }
 }
+
+main #pricing .addons-h { margin: 48px 0 16px; font-size: 1.3rem; }
+main #pricing .shades.addon .tier:nth-child(1) { --shade: #eaf6ec; }
+main #pricing .addon .tier .amt + .btn { margin-top: 20px; }
