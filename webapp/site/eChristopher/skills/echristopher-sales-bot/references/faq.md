@@ -33,4 +33,4 @@ Keep each answer to one to three sentences. Use the wording below, then offer mo
 ## Contact
 - EME World Inc., 3624 Middleton Ave, Cincinnati, OH 45220. Also Guatemala City and Santiago, Chile.
 - Email cburkey@eme.world or call +1 513 898-2063.
-- Meeting: the "Request a meeting" form on the site.
+- Meeting: follow "Book a meeting" in the echristopher-sales-bot skill, which opens the form in the chat.
