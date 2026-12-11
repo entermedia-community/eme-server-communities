@@ -1,6 +1,6 @@
 ---
 name: reload-list-data
-description: Use after editing or adding any XML/CSV file under plugins/catalog/html/data/lists/<table>/ (aiskill, automationstep, endpoint, agenttype, etc.) so the change reaches a running server. Explains restoredata (add/update only) vs deleteall + restoredata (needed when a row was removed), which tables support it, and how to verify row counts. Also the "Reset all chat channels and related tables" subfunction: deleteall + reset fields for the channel, chatterbox and agentcontext tables, then clear the server cache — and nothing else.
+description: Use after editing or adding any XML/CSV file under plugins/catalog/html/data/lists/<table>/ (aiskill, automationstep, endpoint, agenttype, etc.) so the change reaches a running server, and whenever the user asks to "reset data" or "reset the data" for a table or related tables (e.g. "reset the data for automationscenario and related tables"). Explains restoredata (add/update only) vs deleteall + restoredata (needed when a row was removed or a full reset is asked for), which tables support it, and how to validate with a table search (the live index is the source of truth — XML files are never written back to). Also the "Reset all chat channels and related tables" subfunction: deleteall + reset fields for the channel, chatterbox and agentcontext tables, then clear the server cache — and nothing else.
 ---
 
 # Skill: reload-list-data
@@ -11,6 +11,15 @@ into the server by calling the datamanager URLs below. Do this **every time a li
 
 Auth and cookie handling are the same as in `update-app-css` (`X-Tokentype`/`X-Token` headers on the first call, then the
 cookie jar). `<type>` = the folder name under `lists/` (e.g. `aiskill`).
+
+## Trigger phrase: "reset the data for <table> and related tables"
+
+When the user says **"reset the data"** (or "reset data", "reset <table> and related tables"), they mean a
+**full reset**: wipe the table and re-seed it from the list files, then clear the cache and validate with a
+table search. Do `deleteall` + `restoredata` (section 2 below), then clear caches, then validate — see
+**Validation** below. Related tables for `automationscenario` are `automationstep`, `automationposition`,
+`automationlabel` (reset all four unless told otherwise). Warn the user that `deleteall` also removes rows
+that exist only in the database before wiping a table that may hold user data.
 
 ## 1. Added or changed rows: restoredata
 
@@ -51,11 +60,15 @@ skill.)
 
 ## Which tables support it
 
-Only tables whose field definition in `plugins/catalog/html/data/fields/<type>.xml` does **not** use
-`beanname="dataSearcher"` - that searcher type does not read the `lists` folder. `aiskill.xml`
-(`beanname="folderSearcher"`) works. Check first:
+`restoredata` re-seeds any table that has a list folder under `plugins/catalog/html/data/lists/<type>/`
+(plus the site-level `webapp/site/catalog/data/lists/<type>/`), regardless of searcher type. Verified
+2026-12-11: `folderSearcher` (`automationscenario`), `elasticFastFolderSearcher` (`automationstep`) and even
+`dataSearcher` tables (`automationposition`, `automationlabel`) all re-seed from their folders. What matters
+is whether a lists folder exists — tables without one (`channel`, `chatterbox`, `agentcontext`: runtime data
+tables) have nothing for `restoredata` to seed; see the chat-channels subfunction below for those. Check:
 
 ```bash
+ls plugins/catalog/html/data/lists/<type>/ 2>/dev/null
 grep -n "beanname" plugins/catalog/html/data/fields/<type>.xml
 ```
 
@@ -73,16 +86,52 @@ count(){ curl -s -b jar.txt -X POST -H "Content-Type: application/json" \
 
 count aiskill
 curl -s -b jar.txt -o /dev/null "$B/restoredata.html?searchtype=aiskill"          # add/update
-# only if a row was removed:
+# full reset (a row was removed, or the user asked to "reset the data"):
 curl -s -b jar.txt -o /dev/null "$B/deleteall.html?&searchtype=aiskill&origURL="
 curl -s -b jar.txt -o /dev/null "$B/restoredata.html?searchtype=aiskill"
+curl -s -b jar.txt -o /dev/null http://localhost:8080/site/find/views/settings/status/tools/clearcaches.html
 count aiskill
 ```
 
-Each call returns HTTP 200 (an HTML page); judge success by the row count, not the body.
+Each call returns HTTP 200 (an HTML page); judge success by the table search (see **Validation**), not the body.
 
 Verified 2026-09-25 on `aiskill` (17 files): count 167 -> restoredata (no delete) 167 (idempotent) ->
 deleteall 0 -> restoredata 167.
+
+## Validation: search the table, never count the XML files
+
+The **live index is the source of truth**. These searchers run with `saveToXml=false`: rows created or edited
+in the admin UI (e.g. the automation editor) are saved to the Elasticsearch index only and are **never written
+back to the XML files**. So the XML files are just the seed, they can be stale, and counting `<data>` elements
+in them proves nothing. Always validate by searching the table:
+
+```bash
+# row count
+count(){ curl -s -b jar.txt -X POST -H "Content-Type: application/json" \
+  -d '{"page":"1","hitsperpage":"1","query":{"terms":[{"field":"id","operator":"matches","value":"*"}]}}' \
+  http://localhost:8080/site/mediadb/services/lists/search/$1 | grep -o '"totalhits" : [0-9]*'; }
+
+# all rows (raise hitsperpage above totalhits), then inspect ids/fields in the results[]
+search(){ curl -s -b jar.txt -X POST -H "Content-Type: application/json" \
+  -d "{\"page\":\"1\",\"hitsperpage\":\"500\",\"query\":{\"terms\":[{\"field\":\"id\",\"operator\":\"matches\",\"value\":\"*\"}]}}" \
+  http://localhost:8080/site/mediadb/services/lists/search/$1; }
+
+# one specific row (exact match; wildcard on id is unreliable)
+curl -s -b jar.txt -X POST -H "Content-Type: application/json" \
+  -d '{"page":"1","hitsperpage":"5","query":{"terms":[{"field":"id","operator":"exact","value":"<id>"}]}}' \
+  http://localhost:8080/site/mediadb/services/lists/search/<type>
+```
+
+Checks after a reset (verified 2026-12-11 on `automationscenario` + `automationstep` + `automationposition` +
+`automationlabel`):
+
+- `count` per table returns the expected number of rows (compare before vs after to know what the wipe removed).
+- `search` the table and inspect `results[]` for the rows/fields you care about — that is the authoritative
+  content, not the files.
+- Cross-table consistency where the schema defines one, e.g. for the automation diagram:
+  `automationposition` rows = `automationlabel` + `automationscenario` rows, every label/scenario id has a
+  position row, and no stale position rows remain (see the `automation-diagram-layout` skill).
+- HTTP 200 from deleteall/restoredata/clearcaches is not proof; the search is.
 
 ## Subfunction: "Reset all chat channels and related tables"
 
@@ -98,8 +147,8 @@ tables, not list tables:
 - `restore.html?searchtype=X` is the "Reset Fields" action (the same button in the datamanager UI):
   `DataEditModule.restoreDefaults` → `resetMappings()` — clears the table's custom field settings and
   re-applies the Elasticsearch mapping from the current field-definition XML.
-- **Do not use `restoredata.html` here** — for these tables `searcher.resetData()` is a no-op (only
-  list/folder searchers re-seed rows from `lists/` files), so it would silently do nothing.
+- **Do not use `restoredata.html` here** — these tables have no `lists/` folder, so there is nothing for
+  `restoredata` to seed and it would silently do nothing.
 
 ```bash
 TT='X-Tokentype: signature'; A="X-Token: $(bin/refreshtoken.sh --signature)"   # run from the repo root
