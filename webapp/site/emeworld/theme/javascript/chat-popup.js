@@ -1,6 +1,6 @@
 /*
- * PLACEHOLDER chat popup for the EME World website.
- * Replace this file (and theme/css/chat-popup.css) with the live eME chat bot.
+ * PLACEHOLDER chat popup, only on pages whose xconf sets chatplaceholder (partners without a bot yet).
+ * Every other page uses the live chat, /site/salesbot/embed.js.
  *
  * Hooks the pages already use, so keep them when the live code goes in:
  *   - Any element with  data-chat-open                 opens the popup.

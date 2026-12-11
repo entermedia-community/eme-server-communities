@@ -33,7 +33,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="$b/theme/css/index2.css?v=2">
+  #if($content.chatplaceholder)
   <link rel="stylesheet" href="$b/theme/css/chat-popup.css?v=4">
+  #end
   #if($content.extracss)
   <link rel="stylesheet" href="$b/theme/css/$content.extracss?v=53">
   #end
@@ -76,6 +78,10 @@
 
   <script src="$b/theme/javascript/meeting.js" defer></script>
   <script src="$b/theme/javascript/spy.js?v=6" defer></script>
+  #if($content.chatplaceholder)
   <script src="$b/theme/javascript/chat-popup.js?v=6" defer></script>
+  #else
+  <script src="/site/salesbot/embed.js" data-label="Talk to eME" async></script>
+  #end
 </body>
 </html>
