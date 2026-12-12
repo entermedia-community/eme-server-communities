@@ -159,19 +159,24 @@ if ! alive; then
   exit 1
 fi
 
+# URL-encode the password so special characters don't break the link
+ENC_PW=$(python3 -c 'import sys,urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$PASSWORD")
+LOGIN_URL="http://${USER}:${ENC_PW}@${HOST}:${PORT}/"
+
 echo "OpenCode web interface: $URL"
 echo "sign-in: username=$USER password=$PASSWORD"
+echo "one-click login: $LOGIN_URL"
 echo ""
 
 [[ "$ACTION" == start ]] || exit 0
 
 # Open the local browser (best effort — headless environments just get a warning)
 if command -v xdg-open >/dev/null 2>&1; then
-  xdg-open "$URL" >/dev/null 2>&1 || echo "warning: xdg-open failed, open $URL manually" >&2
+  xdg-open "$LOGIN_URL" >/dev/null 2>&1 || echo "warning: xdg-open failed, open $URL manually" >&2
 elif command -v google-chrome >/dev/null 2>&1; then
-  google-chrome "$URL" >/dev/null 2>&1 || echo "warning: google-chrome failed, open $URL manually" >&2
+  google-chrome "$LOGIN_URL" >/dev/null 2>&1 || echo "warning: google-chrome failed, open $URL manually" >&2
 elif command -v firefox >/dev/null 2>&1; then
-  firefox "$URL" >/dev/null 2>&1 || echo "warning: firefox failed, open $URL manually" >&2
+  firefox "$LOGIN_URL" >/dev/null 2>&1 || echo "warning: firefox failed, open $URL manually" >&2
 else
   echo "no browser launcher found (xdg-open/chrome/firefox); open $URL manually" >&2
 fi
