@@ -1,0 +1,16 @@
+/* Full screen deck mode: one slide fills the window. Printing shows every slide, one per page. */
+html.deck,html.deck body{height:100%;margin:0;overflow:hidden;background:#111}
+html.deck .slide{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:min(100vw,calc(100vh * 16 / 9))}
+html.deck .slide.current{display:block}
+.deck-bar{position:fixed;left:50%;bottom:1.2vh;transform:translateX(-50%);z-index:20;display:flex;gap:.4rem;align-items:center;padding:.35rem .5rem;border-radius:999px;background:rgba(20,20,22,.82);color:#fff;font:500 13px/1 system-ui,sans-serif;transition:opacity .4s;white-space:nowrap}
+.deck-bar.idle{opacity:0}
+.deck-bar button,.deck-bar a{appearance:none;border:0;background:transparent;color:#fff;font:inherit;padding:.5rem .7rem;border-radius:999px;cursor:pointer;text-decoration:none}
+.deck-bar button:hover,.deck-bar a:hover{background:rgba(255,255,255,.18)}
+.deck-bar .count{min-width:4.2em;text-align:center;opacity:.85}
+.deck-bar .sep{width:1px;height:1.2rem;background:rgba(255,255,255,.3)}
+@media (max-width:640px){.deck-bar .sep,.deck-bar .opt{display:none}}
+@media print{
+  .deck-bar{display:none}
+  html.deck,html.deck body{height:auto;overflow:visible;background:none}
+  html.deck .slide,html.deck .slide.current{display:block;position:relative;left:auto;top:auto;transform:none;width:13.333in;height:7.5in;margin:0;break-after:page}
+}
