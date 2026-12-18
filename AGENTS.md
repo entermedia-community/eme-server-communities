@@ -108,3 +108,7 @@ A reset overwrites records with what is in the XML files, so any edits made only
 ```bash
 curl -H "$AUTH" -X DELETE "http://localhost:8080/site/mediadb/services/lists/data/<searchtype>/<id>"
 ```
+
+## No static methods for logic: use beans
+
+Do not put logic in `static` methods or call `new Helper()` from other classes. Every manager, module, parser, converter and other service is a bean: register it in the plugin's `plugin.xml` (e.g. `plugins/finder/html/src/plugin.xml`) and get it with `getMediaArchive().getBean("beanId")` (or inject it as a property). Keep constants as `static final` fields; everything else is an instance method on a bean. Example: `WhatsAppMessageParser` is the `whatsAppMessageParser` bean, used by `WhatsAppManager` and `VisitorChatSkill`. Plain per-request value objects (such as `VisitorWhatsAppMessage`) are created with `new` but receive the beans they need.
