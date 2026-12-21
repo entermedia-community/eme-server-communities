@@ -8713,7 +8713,7 @@ $.Q.toString
 s=2
 return A.F(A.b2x(),$async$aiv)
 case 2:s=3
-return A.F(new A.a_P().Ti(A.a5(["mediadb","http://localhost:8080/site/mediadb","siteroot","http://localhost:8080","catalogid","site/catalog"],t.N,t.z)),$async$aiv)
+return A.F(new A.a_P().Ti(A.a5(["mediadb","https://eme.world/site/mediadb","siteroot","https://eme.world","catalogid","site/catalog"],t.N,t.z)),$async$aiv)
 case 3:if($.Q==null)A.bdp()
 q=$.Q
 q.toString
@@ -58662,7 +58662,7 @@ A.aMd.prototype={
 $0(){var s=this,r=s.b
 if(r.length!==0)s.a.at=r
 r=s.c
-if(r.length!==0)s.a.ax=A.fl("http://localhost:8080",0,null).ag(r).k(0)},
+if(r.length!==0)s.a.ax=A.fl("https://eme.world",0,null).ag(r).k(0)},
 $S:0}
 A.aM2.prototype={
 $3(a,b,c){return this.a},
