@@ -105,6 +105,7 @@ import sys
 import base64
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
+from cryptography.hazmat.backends import default_backend
 
 priv_b64url = sys.argv[1]
 msg_path = sys.argv[2]
@@ -117,7 +118,7 @@ try:
     priv_der = base64.b64decode(priv_b64)
     
     # Load as Ed25519 private key
-    priv_key = serialization.load_der_private_key(priv_der, password=None)
+    priv_key = serialization.load_der_private_key(priv_der, password=None, backend=default_backend())
     
     # Read and sign the message
     with open(msg_path, 'rb') as f:
