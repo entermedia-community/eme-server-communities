@@ -6,9 +6,16 @@ sends to POST /<version>/<phone-number-id>/messages are printed here.
 
     ./whatsapp_mock.py                  # interactive chat
     ./whatsapp_mock.py -m "hello"       # send one message, wait for the replies, exit
+
+In the interactive chat, /image [caption] sends shelf.png. Your server can download it the
+way it does from Meta: GET /<version>/<media-id>, then GET the returned url, both with a
+Bearer token.
 """
 import argparse
+import base64
+import hashlib
 import json
+import os
 import queue
 import threading
 import time
@@ -18,7 +25,10 @@ import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+IMAGE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shelf.png")
+
 replies = queue.Queue()
+media = {}  # media id -> {"data", "mime_type", "sha256"}
 
 
 def new_id():
@@ -26,6 +36,25 @@ def new_id():
 
 
 class ApiHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        """Media lookup (/<version>/<media-id>) and download (/media/<media-id>)."""
+        parts = self.path.split("?")[0].strip("/").split("/")
+        item = media.get(parts[-1])
+        if len(parts) != 2 or item is None:
+            return self.answer(404, {"error": {"message": "Unknown path " + self.path, "code": 100}})
+        if not self.headers.get("Authorization", "").startswith("Bearer "):
+            return self.answer(401, {"error": {"message": "Missing access token", "code": 190}})
+        if parts[0] == "media":
+            return self.reply(200, item["mime_type"], item["data"])
+        self.answer(200, {
+            "messaging_product": "whatsapp",
+            "url": media_url(self.server.server_port, parts[-1]),
+            "mime_type": item["mime_type"],
+            "sha256": item["sha256"],
+            "file_size": len(item["data"]),
+            "id": parts[-1],
+        })
+
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
         parts = self.path.split("?")[0].strip("/").split("/")
@@ -50,9 +79,11 @@ class ApiHandler(BaseHTTPRequestHandler):
         })
 
     def answer(self, status, payload):
-        data = json.dumps(payload).encode("utf-8")
+        self.reply(status, "application/json", json.dumps(payload).encode("utf-8"))
+
+    def reply(self, status, content_type, data):
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -71,7 +102,34 @@ def call_webhook(request):
         return None, str(e)
 
 
-def send(args, text):
+def media_url(port, media_id):
+    return f"http://localhost:{port}/media/{media_id}"
+
+
+def send_text(args, text):
+    return send(args, "text", {"body": text})
+
+
+def send_image(args, caption):
+    try:
+        with open(IMAGE_PATH, "rb") as f:
+            data = f.read()
+    except OSError as e:
+        print(f"! cannot read image: {e}")
+        return False
+    media_id = str(uuid.uuid4().int)[:16]
+    item = {"data": data, "mime_type": "image/png",
+            "sha256": base64.b64encode(hashlib.sha256(data).digest()).decode("ascii")}
+    media[media_id] = item
+    image = {"mime_type": item["mime_type"], "sha256": item["sha256"], "id": media_id,
+             "url": media_url(args.port, media_id)}
+    if caption:
+        image["caption"] = caption
+    return send(args, "image", image)
+
+
+def send(args, kind, content):
+    """Post one inbound message of the given type to the webhook."""
     payload = {
         "object": "whatsapp_business_account",
         "entry": [{
@@ -86,8 +144,8 @@ def send(args, text):
                         "from": args.sender,
                         "id": new_id(),
                         "timestamp": str(int(time.time())),
-                        "type": "text",
-                        "text": {"body": text},
+                        "type": kind,
+                        kind: content,
                     }],
                 },
             }],
@@ -134,7 +192,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
 
     if args.message is not None:
-        if not send(args, args.message):
+        if not send_text(args, args.message):
             return 1
         try:
             replies.get(timeout=args.wait)
@@ -148,7 +206,7 @@ def main():
             return 0
 
     print(f"Mock API on http://localhost:{args.port}  |  {args.sender} -> {args.to}")
-    print("Type a message. /from N, /to N, /verify, /quit")
+    print("Type a message. /image [caption], /from N, /to N, /verify, /quit")
     while True:
         try:
             line = input("> ").strip()
@@ -160,6 +218,8 @@ def main():
             continue
         elif command == "/quit":
             return 0
+        elif command == "/image":
+            send_image(args, value.strip())
         elif command == "/verify":
             verify(args)
         elif command == "/from" and value:
@@ -167,7 +227,7 @@ def main():
         elif command == "/to" and value:
             args.to = value
         else:
-            send(args, line)
+            send_text(args, line)
 
 
 if __name__ == "__main__":
