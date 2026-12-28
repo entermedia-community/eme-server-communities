@@ -1,5 +1,31 @@
 # AGENTS.md
 
+## Creating a new EME server or app
+
+This repo is the reusable workspace for EME projects. A **server** is a copy of this repo. It is extended by
+**plugins**, separate git repos checked out in `plugins/<name>/` and listed in `plugins/<name>.json`
+(`repo`, `branch`); `bin/plugins.sh pull` fetches them. **Apps** are Flutter projects (web, sometimes mobile)
+that sit in `plugins/` in the same way and all use the shared package `plugins/eme-app-sdk` for login and API
+calls.
+
+- Server: `eme-server-<clientbrand>`. An official one is a branch in this repo; a client or reseller gets a
+  fork in their own GitHub org.
+- App: `eme-app-<shortname>`, created with the scaffold script so that every app has the same structure and login.
+
+When someone asks for one of these, read the skill first and follow it:
+
+| Task | Skill |
+|---|---|
+| New server | `.agents/skills/create-eme-server/SKILL.md` |
+| Add, create or sync plugins | `.agents/skills/add-server-plugin/SKILL.md` |
+| Put a server online | `.agents/skills/deploy-eme-server/SKILL.md` |
+| **New app** | `plugins/eme-app-sdk/.agents/skills/create-eme-app/SKILL.md` |
+| App login and sign up | `plugins/eme-app-sdk/.agents/skills/eme-app-auth-page/SKILL.md` |
+| App tables, dashboards and input screens | `plugins/eme-app-sdk/.agents/skills/eme-app-data-screens/SKILL.md` |
+| Build and publish an app | `plugins/eme-app-sdk/.agents/skills/publish-eme-app/SKILL.md` |
+
+The app skills are in the SDK's repo. If `plugins/eme-app-sdk` is missing, run `bin/plugins.sh pull` first.
+
 ## How `bin/eme.sh` works
 
 `bin/eme.sh` is the main server-management entry point: `eme.sh <command> [server-path] [args]`.
