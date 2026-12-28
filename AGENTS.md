@@ -18,6 +18,7 @@ When someone asks for one of these, read the skill first and follow it:
 |---|---|
 | New server | `.agents/skills/create-eme-server/SKILL.md` |
 | Add, create or sync plugins | `.agents/skills/add-server-plugin/SKILL.md` |
+| Bring an existing server or app into this structure | `.agents/skills/migrate-eme-project/SKILL.md` |
 | Put a server online | `.agents/skills/deploy-eme-server/SKILL.md` |
 | **New app** | `plugins/eme-app-sdk/.agents/skills/create-eme-app/SKILL.md` |
 | App login and sign up | `plugins/eme-app-sdk/.agents/skills/eme-app-auth-page/SKILL.md` |
