@@ -18,7 +18,8 @@ plugins/profile/
 plugins/manager/
 plugins/mediadb/
 plugins/openedit/
-plugins/app-genailabs/
+plugins/app-user-skills/
 .refreshtoken
 *.log
-plugins/app-user-skills/
+
+plugins/eme-app-sdk/
