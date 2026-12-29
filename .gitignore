@@ -22,3 +22,4 @@ plugins/app-genailabs/
 plugins/eme-app-sdk/
 .refreshtoken
 *.log
+plugins/eme-app-portal/
