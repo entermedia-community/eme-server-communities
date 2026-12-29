@@ -23,3 +23,4 @@ plugins/app-user-skills/
 *.log
 
 plugins/eme-app-sdk/
+plugins/eme-app-portal/
